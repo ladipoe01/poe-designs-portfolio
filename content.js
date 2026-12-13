@@ -1,0 +1,50 @@
+/* Poe Designs content system.
+   Drop Enoch's pieces into the pieces array of the right niche.
+   Each piece: { image: "assets/work/file.jpg", title: "Project name", year: "2026", note: "One short line." }
+   No other code changes needed. Sections with no pieces show coverage tiles. */
+window.POE_CONTENT = {
+  niches: [
+    { slug:"brand-identity", title:"Brand Identity and Logos", short:"Marks and systems that make a business look like itself, everywhere.",
+      description:"Logo design, visual identity systems and brand guidelines built to stay recognisable on a signboard, a phone screen and a printed flyer.",
+      deliverables:["Logo suites","Brand guidelines","Business cards","Letterheads","Social avatars"], pieces:[] },
+    { slug:"social-media", title:"Social Media Design", short:"Scroll stopping posts, carousels and campaign graphics.",
+      description:"Designed content for Instagram, X, Facebook and LinkedIn. Consistent templates for everyday posting, plus one off campaign graphics when it matters.",
+      deliverables:["Post designs","Carousels","Story graphics","Profile banners","Content templates"], pieces:[] },
+    { slug:"ad-creative", title:"Ad Creative", short:"Paid ads and email graphics built to be clicked.",
+      description:"Static ad creative for Meta, Google and email. Clear hierarchy, one message per frame, sized for every placement.",
+      deliverables:["Meta ads","Google display ads","Email banners","Promo graphics","Retargeting sets"], pieces:[] },
+    { slug:"print", title:"Print Design", short:"Flyers, posters and brochures that survive the press.",
+      description:"Print ready artwork with correct bleed, colour and resolution. Designed bold enough to read from across the street.",
+      deliverables:["Flyers","Posters","Brochures","Banners","Stickers"], pieces:[] },
+    { slug:"church", title:"Church Designs", short:"Flyers and banners for services, crusades and conventions.",
+      description:"Church programme flyers, crusade and convention posters, anniversary designs and weekly service graphics. Reverent where it should be, loud where it must be seen.",
+      deliverables:["Programme flyers","Crusade posters","Convention banners","Anniversary designs","Service graphics"], pieces:[] },
+    { slug:"political", title:"Political Designs", short:"Campaign posters, billboards and aspirant branding.",
+      description:"Campaign identity and materials for aspirants and parties. Posters, billboards, flyers and social graphics with one clear face and one clear message.",
+      deliverables:["Campaign posters","Billboards","Aspirant branding","Rally flyers","Social graphics"], pieces:[] },
+    { slug:"web3", title:"Web3 and Crypto Design", short:"Graphics for tokens, communities and onchain brands.",
+      description:"Design for crypto projects and communities. Announcements, campaign graphics and brand assets that speak the language of the timeline.",
+      deliverables:["Announcement graphics","Community banners","Token campaign art","Event posters","Meme formats"], pieces:[] },
+    { slug:"presentation", title:"Presentation Design", short:"Pitch decks and slides people actually read.",
+      description:"Pitch decks, company profiles and presentation templates with clean hierarchy and confident typography.",
+      deliverables:["Pitch decks","Company profiles","Slide templates","Reports","Proposals"], pieces:[] },
+    { slug:"thumbnail", title:"Thumbnail Design", short:"YouTube thumbnails built for the click.",
+      description:"High contrast thumbnails with readable type at small sizes. Designed to win the browse page, not just look good full screen.",
+      deliverables:["YouTube thumbnails","Podcast covers","Stream overlays","Video banners"], pieces:[] },
+    { slug:"packaging", title:"Packaging and Labels", short:"Labels and packs that hold their own on the shelf.",
+      description:"Product labels and packaging artwork, print ready and consistent with the brand behind the product.",
+      deliverables:["Product labels","Box packaging","Pouch designs","Hang tags"], pieces:[] },
+    { slug:"editorial", title:"Editorial and Layout", short:"Magazines, programmes and long documents, laid out clean.",
+      description:"Multi page layout for magazines, event programmes, booklets and documents. Grids, rhythm and type that carries long reading.",
+      deliverables:["Magazines","Event programmes","Booklets","Newsletters"], pieces:[] },
+    { slug:"infographics", title:"Infographics", short:"Numbers and processes turned into clear visuals.",
+      description:"Data graphics, process diagrams and explainer visuals that make complex information land in seconds.",
+      deliverables:["Data graphics","Process diagrams","Explainers","Charts"], pieces:[] },
+    { slug:"motion", title:"Motion and Short Video", short:"Short form motion for social, cut for the feed.",
+      description:"Animated posts, short promos and edited clips for Reels, TikTok and X. Motion that serves the message, never decoration for its own sake.",
+      deliverables:["Animated posts","Short promos","Reels and TikTok edits","Intro stings"], pieces:[] },
+    { slug:"ai-assisted", title:"AI-Assisted Design", short:"AI in the workflow, taste in charge.",
+      description:"AI tools used inside a real design process for concepts, imagery and speed, finished by hand in Photoshop, Illustrator, CorelDRAW and Canva.",
+      deliverables:["Concept exploration","AI imagery, finished by hand","Rapid variations","Campaign art"], pieces:[] }
+  ]
+};
