@@ -22,7 +22,7 @@
         return '<li><span>'+String(j+1).padStart(2,'0')+'</span><span>'+esc(d)+'</span></li>';
       }).join('')+'</ul>';
     }
-    var soon=pieces.length?'':'<p class="niche-soon">Selected pieces landing soon. <a href="https://wa.me/2349026804170" target="_blank" rel="noopener">Ask for samples on WhatsApp.</a></p>';
+    var soon=pieces.length?'':'<p class="niche-soon">Pieces dropping soon. Want samples now? <a href="https://wa.me/2349026804170" target="_blank" rel="noopener">WhatsApp me.</a></p>';
     wrap.innerHTML=
       '<h3><button class="niche-btn" id="btn-'+n.slug+'" aria-expanded="false" aria-controls="panel-'+n.slug+'">'+
       '<span class="niche-num" aria-hidden="true">'+num+'</span>'+
@@ -39,5 +39,25 @@
       btn.setAttribute('aria-expanded',String(open));panel.inert=!open;
     });
   });
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('js-motion');
+    var io=new IntersectionObserver(function(entries){
+      var batch=0;
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.style.setProperty('--d',Math.min(batch,5)*0.07+'s');batch++;
+          e.target.classList.add('in');io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('[data-reveal],.niche').forEach(function(el){io.observe(el)});
+    var mq=document.querySelector('.marquee');
+    if(mq){
+      new IntersectionObserver(function(en){
+        mq.classList.toggle('paused',!en[0].isIntersecting);
+      }).observe(mq);
+    }
+  }
   document.getElementById('year').textContent=new Date().getFullYear();
 })();

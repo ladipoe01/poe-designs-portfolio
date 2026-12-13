@@ -1,59 +1,48 @@
 ---
 name: Poe Designs
-description: Quiet editorial portfolio for Enoch Olakanmi, warm paper, serif display, olive accents
+description: Colourful Lagos poster portfolio for Enoch Olakanmi, purple anchored, playful and direct
 colors:
-  paper: "#e9e6de"
-  paper-light: "#f3f1eb"
-  paper-deep: "#d9d8ce"
-  ink: "#20211e"
-  body: "#4c4e46"
-  muted: "#53544c"
-  olive: "#5a5e47"
-  olive-soft: "#b8bd9c"
-  interlude: "#4a4c43"
-  olive-pale: "#c4c9aa"
+  purple: "#341a8a"
+  purple-deep: "#241058"
+  violet: "#6c3df4"
+  coral: "#d93415"
+  yellow: "#ffc61a"
+  teal: "#0b7a79"
+  pink: "#e85d9e"
+  green: "#1f7a4d"
+  cream: "#fff6e9"
+  cream2: "#ffedd6"
+  ink: "#1d1430"
+  body: "#463d5c"
+  muted: "#6a6184"
 typography:
   display:
     fontFamily: "Playfair Display, Georgia, serif"
     fontWeight: 500
-    lineHeight: 1.02
+    lineHeight: 0.98
   body:
     fontFamily: "DM Sans, system-ui, sans-serif"
     fontWeight: 400
     lineHeight: 1.7
 rounded:
+  pill: "999px"
   circle: "50%"
-components:
-  round-link:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.circle}"
-    size: "54px"
-  niche-icon:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.circle}"
-    size: "46px"
 ---
 
 ## Overview
-Quiet luxury editorial. Warm off-white paper, subtle grain, big quiet serif headlines with italic olive accent words, generous whitespace, thin rules, small caps meta labels. The dark purple poster world was rejected by Enoch on 2026-12-13 in favour of this feel, modelled on the Rebecca architecture portfolio language without copying its content or images.
+Nigerian print poster energy meeting a premium portfolio. Deep purple hero and contact blocks, coral tilted marquee, warm cream middle, yellow interlude, and fourteen niche rows each with its own accent colour. Playful stickers, a rotating circular badge, short punchy copy in Enoch's voice. The warm off-white editorial world was rejected by Enoch on 2026-12-13 as too white and generic, along with its template headers and kickers. Wuraola Olaibi's site is the reference for personality and distinctiveness, spirit only, not layout or assets.
 
 ## Colors
-Paper grounds in three warm steps. Ink is near black green. Olive carries italic accents, rules and small signals only. One deep olive interlude band. No purple anywhere.
+Purple anchors, from his Behance banner. Supporting palette: coral, yellow, teal, pink, green, violet, blue and gold accents cycling through niche rows. Cream is a warm ground between colour blocks, never the whole story.
 
 ## Typography
-Playfair Display 500/600 with italics for display. DM Sans for body, labels and controls. Both self hosted in assets/fonts as woff2. Kickers and meta labels are 10px DM Sans, letter spaced, uppercase.
+Playfair Display with italic colour accent words for display. DM Sans bold for stickers, buttons, chips and labels. Fluid clamp type, content capped at 1440px, lovely from 360px phones to 1920px wide screens.
 
 ## Layout
-Editorial margins, 11vw section padding on desktop, 6vw on mobile. Header with wordmark, small caps nav and a Let's talk link. Typographic hero with topline meta, eyebrow, serif headline, intro and round arrow link, index row at the base. Numbered section kickers with thin top rules. Expandable niche rows: number, serif title with italic last word, short line, round plus button. Panels hold description, honest samples line, and a ruled deliverables list, or piece figures from content.js when work lands.
+Purple poster hero with sticker pills, huge headline, WhatsApp and work CTAs, rotating badge on larger screens. Tilted coral marquee of niche names. Short intro statement. Expandable niche rows with coloured number discs and accent titles. Yellow interlude with dot texture. Profile with coloured tool chips. Purple contact with huge headline.
 
-## Elevation & Depth
-Flat paper layering and hairline rules. No shadows, no glass, no gradients. Grain overlay at low opacity for paper feel.
-
-## Shapes
-Circles for arrow and plus controls. Square corners everywhere else. Tag chips are square with hairline borders.
-
-## Components
-Expandable niche rows with aria-expanded and inert panels. Round links. Text links with underline and arrow. Deliverables as numbered ruled rows. Piece figures with serif captions from content.js.
+## Motion and Texture
+Ink settling on paper: masked hero lines rise with blur clearing, stickers pop in, scroll reveals staggered, niche drawers open with contents settling in sequence, slow marquee drift pausing offscreen and on hover, rotating badge, dot texture parallax on the interlude, grain overlay, gradient washes in palette colours. All motion respects prefers-reduced-motion. Added weight about 2KB gzipped, no libraries.
 
 ## Do's and Don'ts
-Do keep copy short with no em dashes. Do show only real work. Do not add fake clients, stats, testimonials, stock imagery, or a front-end section. Do not bring back the dark purple world.
+Do keep copy short, direct and playful, no em dashes. Do show only real work. Do not add fake clients, stats, testimonials, stock imagery, or a front-end section. Do not return to the white editorial world or generic kicker headers.
