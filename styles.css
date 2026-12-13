@@ -241,3 +241,121 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
   .niche-body>*,.deliverables li,.piece{opacity:1;transform:none}
   .niche-btn:hover .niche-title{transform:none}
 }
+
+/* Signature motion: the poster reacts to the hand */
+:root{--spring:cubic-bezier(.2,1.55,.32,1);--spring-soft:cubic-bezier(.22,1.35,.36,1)}
+.hero-stickers,.hero h1,.hero-bottom{position:relative;z-index:2}
+.hero-shapes{position:absolute;inset:0;max-width:none;margin:0;pointer-events:none;z-index:1}
+.shape{position:absolute;display:block;translate:var(--px,0px) var(--py,0px);transition:translate .7s var(--ease)}
+.shape i{display:block;width:100%;height:100%}
+.shape svg{display:block;width:100%;height:100%}
+.shape-ring{width:clamp(90px,13vw,190px);aspect-ratio:1;right:6vw;top:15%;opacity:.9}
+.shape-ring i{border:clamp(10px,1.6vw,22px) solid var(--pink);border-radius:50%;animation:shape-bob 7s ease-in-out infinite}
+.shape-star{width:clamp(54px,7vw,104px);aspect-ratio:1;right:22vw;top:12%}
+.shape-star i{animation:shape-spin 16s linear infinite}
+.shape-star path{fill:var(--yellow)}
+.shape-dots{width:clamp(110px,15vw,220px);height:clamp(70px,9vw,130px);left:-34px;bottom:12%;opacity:.55}
+.shape-dots i{background-image:radial-gradient(var(--yellow) 3px,transparent 3.6px);background-size:22px 22px;animation:dots-drift 9s ease-in-out infinite alternate}
+.shape-zig{width:clamp(130px,17vw,250px);right:13vw;bottom:27%;opacity:.95}
+.shape-zig i{animation:zig-wiggle 5.5s ease-in-out infinite}
+.shape-zig path{stroke:var(--teal)}
+.shape-plus{width:clamp(34px,4.5vw,64px);aspect-ratio:1;left:47vw;top:13%}
+.shape-plus i{animation:plus-pop 4.8s var(--spring-soft) infinite}
+.shape-plus path{fill:var(--coral)}
+@keyframes shape-bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+@keyframes shape-spin{to{transform:rotate(360deg)}}
+@keyframes dots-drift{from{background-position:0 0;transform:rotate(-2deg)}to{background-position:44px 22px;transform:rotate(2deg)}}
+@keyframes zig-wiggle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes plus-pop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.18) rotate(18deg)}60%{transform:scale(.94) rotate(8deg)}}
+
+.hero h1 .char{display:inline-block;transform-origin:50% 82%;transition:transform .55s var(--spring),color .3s;will-change:transform}
+.hero h1.settled .line{overflow:visible}
+.hero h1 .word{display:inline-block;white-space:nowrap}
+.sticker{--rot:0deg;--dx:0px;--dy:0px;--tilt:0deg;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot) + var(--tilt)));box-shadow:0 8px 22px rgba(20,8,54,.28);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;position:relative;z-index:3}
+.s-yellow{--rot:-2deg}.s-coral{--rot:1.5deg}.s-teal{--rot:-1deg}
+.sticker.dragging{cursor:grabbing;z-index:6;box-shadow:0 18px 34px rgba(20,8,54,.38)}
+.sticker.springing{transition:transform .75s var(--spring)}
+.btn,.header-contact{translate:var(--mx,0px) var(--my,0px);transition:transform .3s var(--ease),translate .55s var(--spring),background .3s,color .3s}
+.btn:active,.header-contact:active{scale:.96}
+.js-motion .marquee-track{animation:none;will-change:transform}
+.js-motion .hero-badge svg{animation:none;transform:rotate(var(--badge-rot,0deg))}
+.badge-star{animation:star-pulse 3.8s var(--spring-soft) infinite}
+@keyframes star-pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(24deg)}}
+
+.niche-btn{position:relative;isolation:isolate;overflow:hidden}
+.niche-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 20%,transparent),color-mix(in srgb,var(--accent) 7%,transparent) 72%,transparent);transform:scaleX(0);transform-origin:left center;transition:transform .65s var(--ease);z-index:0}
+.niche-btn:hover::before,.niche-btn:focus-visible::before,.niche.open .niche-btn::before{transform:scaleX(1)}
+.niche-btn>*{position:relative;z-index:1}
+.niche-num{transition:transform .6s var(--spring),box-shadow .35s}
+.niche-btn:hover .niche-num,.niche-btn:focus-visible .niche-num{transform:rotate(-14deg) scale(1.16);box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 42%,transparent)}
+.niche.open .niche-num{transform:rotate(360deg) scale(1.08)}
+.niche-title{transition:color .25s,transform .6s var(--spring-soft)}
+.niche-btn:hover .niche-title,.niche-btn:focus-visible .niche-title{transform:translateX(10px) rotate(-.4deg)}
+.niche-icon{transition:transform .65s var(--spring),background .3s,color .3s,border-color .3s}
+.niche-btn:hover .niche-icon{transform:rotate(90deg) scale(1.08)}
+.niche.open .niche-icon{transform:rotate(225deg) scale(1.05)}
+.niche-panel{transition:grid-template-rows .68s var(--spring-soft)}
+.niche:not(.open) .niche-panel{transition-duration:.42s}
+.niche-body>*,.deliverables li,.piece{transform:translateY(22px) rotate(-1deg);transition:opacity .55s var(--ease),transform .7s var(--spring-soft)}
+.deliverables li:nth-child(even){transform:translateX(26px) rotate(.7deg)}
+.deliverables li:nth-child(odd){transform:translateX(-18px) rotate(-.5deg)}
+.niche.open .niche-body>*,.niche.open .deliverables li,.niche.open .piece{transform:translate(0,0) rotate(0)}
+.chip{display:inline-block}
+.chip:hover{animation:chip-wiggle .55s var(--spring-soft)}
+@keyframes chip-wiggle{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6px) rotate(-4deg) scale(1.06)}70%{transform:translateY(1px) rotate(2deg)}100%{transform:translateY(-3px) rotate(-2deg)}}
+.intro h2 em,.work-heading h2 em,.profile h2 em,.interlude h2 em{position:relative;display:inline-block}
+.intro h2 em::after,.work-heading h2 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.09em;border-radius:999px;background:currentColor;opacity:.32;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .25s}
+[data-reveal].in h2 em::after,[data-reveal].in.intro-grid h2 em::after{transform:scaleX(1)}
+.ink-layer{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.ink-dot,.burst-bit{position:absolute;pointer-events:none;will-change:transform,opacity}
+.ink-dot{border-radius:50%}
+.burst-bit{border-radius:3px}
+.contact-email{position:relative;transition:transform .5s var(--spring-soft),color .3s}
+.contact-email:hover{transform:translateX(8px) rotate(-.5deg);color:var(--yellow)}
+.socials a{display:inline-block;transition:transform .45s var(--spring),color .25s,border-bottom-color .25s}
+.socials a:hover{transform:translateY(-4px) rotate(-2deg)}
+
+@media (max-width:760px){
+  .shape-ring{right:-34px;top:17%;opacity:.72}
+  .shape-star{right:8vw;top:10%}
+  .shape-zig{right:-38px;bottom:24%;opacity:.8}
+  .shape-plus{left:auto;right:34vw;top:12%}
+  .shape-dots{left:-58px;bottom:8%}
+}
+@media (prefers-reduced-motion:reduce){
+  .shape i,.badge-star,.chip:hover{animation:none!important}
+  .shape,.hero h1 .char,.sticker,.btn,.header-contact,.niche-btn::before,.niche-num,.niche-title,.niche-icon,.niche-panel,.niche-body>*,.deliverables li,.piece,.contact-email,.socials a{transition:none!important}
+  .hero h1 .char,.sticker,.btn,.header-contact{transform:none!important;translate:none!important}
+  .niche-btn:hover .niche-title,.niche-btn:hover .niche-num,.contact-email:hover,.socials a:hover{transform:none!important}
+  .niche.open .niche-icon{transform:rotate(45deg)!important}
+  .ink-layer{display:none!important}
+}
+
+.hero-badge{z-index:3}
+
+.niche-soon a{white-space:nowrap}
+
+/* Motion review fix batch */
+.niche-body>*,.deliverables li,.piece{opacity:.38}
+.niche.open .niche-body>*{transition-delay:.02s}
+.niche.open .niche-body>*:nth-child(2){transition-delay:.07s}
+.niche.open .deliverables li:nth-child(1){transition-delay:.09s}
+.niche.open .deliverables li:nth-child(2){transition-delay:.14s}
+.niche.open .deliverables li:nth-child(3){transition-delay:.19s}
+.niche.open .deliverables li:nth-child(4){transition-delay:.24s}
+.niche.open .deliverables li:nth-child(n+5){transition-delay:.29s}
+.niche-btn::before{transition:transform .48s var(--ease)}
+.niche-btn:not(:hover):not(:focus-visible)::before{transition-duration:.22s}
+.niche.open .niche-btn::before{transition-duration:.48s}
+.niche-btn:hover .niche-short,.niche-btn:focus-visible .niche-short,.niche.open .niche-short{color:#3d3358}
+.deliverables li span:first-child{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.burst-bit{box-shadow:0 4px 14px rgba(20,8,54,.25)}
+@media (max-width:760px){
+  .shape-zig{display:none}
+  .shape-ring{right:-56px;top:15%;opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){
+  .niche-body>*,.deliverables li,.piece{opacity:1!important}
+}
+
+.hero-stickers{z-index:4}
