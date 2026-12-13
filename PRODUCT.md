@@ -25,7 +25,7 @@ Enoch designs in Photoshop, Illustrator, CorelDRAW and Canva. He will send zippe
 Fourteen expandable niche sections in fixed order. No front-end or web design section, no ChainWrapped, MoneyMoves or Rebecca site. No invented clients, testimonials, stats or portfolio pieces. No em dashes in copy. Mobile first, keyboard friendly, aria correct. Content lives in one data file so pieces drop in without code changes.
 
 ## Brand Commitments
-Brand is Poe Designs. Real name Enoch Olakanmi where necessary. Dark and bold, purple accent echoing his Behance banner. Short, confident copy.
+Brand is Poe Designs. Real name Enoch Olakanmi where necessary. Quiet editorial feel pinned by Enoch on 2026-12-13: warm paper, Playfair Display serif with italic accents, DM Sans, olive accents, generous whitespace. The earlier dark bold purple world was rejected. Short, confident copy.
 
 ## Evidence on Hand
 Real facts only: Founder and Creative Designer at Poe Designs since Jan 2026, Creative Designer at Fixstant, Lagos based, tools listed above, contact links supplied in brief. Design pieces are not yet supplied; absence must not be fabricated.

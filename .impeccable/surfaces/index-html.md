@@ -10,12 +10,12 @@ related_targets: []
 Scope: single page portfolio. Visitor mode: Experience with Persuade elements.
 Audience: recruiters and clients on phones. Job: grasp range, expand niches, contact Enoch.
 Proof: fourteen niche sections, honest coverage copy, real role and tools, direct contact links. No fake pieces.
-Constraints: dark bold purple, no em dashes, no front-end section, content in one data file.
+Constraints: quiet editorial world pinned by Enoch 2026-12-13 ("This feel", Rebecca portfolio reference), no em dashes, no front-end section, content in one data file. Dark purple world rejected, do not restore.
 
 ## Direction contract
-THESIS: A design index you can open like drawers. Refuses the generic hero plus card grid portfolio.
-OWN-WORLD: Near black plum ground, electric violet fields, off white type, huge condensed grotesk headlines, numbered rows, hairline rules, typographic tiles.
-STORY: Visitor sees Poe Designs, understands fourteen niches fast, expands what matters, contacts Enoch.
-FIRST VIEWPORT: Oversized POE DESIGNS stacked type, violet slash field, role and Lagos line, availability pill, scroll cue into niche index, contact action visible.
-FORM: Expandable niche index rows. seed: none (pinned), "dark and bold, purple accent" and "niches as EXPANDABLE sections".
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+THESIS: A calm editorial index of fourteen design niches, opened one drawer at a time. Refuses loud poster portfolios and generic card grids.
+OWN-WORLD: Warm paper ground with grain, Playfair Display serif with italic olive accents, DM Sans small caps meta, thin rules, generous whitespace, round arrow controls.
+STORY: Visitor meets Poe Designs quietly, understands the range, expands what matters, contacts Enoch.
+FIRST VIEWPORT: Topline meta, eyebrow with rule, big serif "Design with presence.", short intro, round scroll link, index row.
+FORM: Expandable niche rows in editorial dress. seed: none (pinned by reference feel and expandable sections).
+FINISH: unreviewed and undocumented is unfinished; this build ends with screenshots, detector run, DESIGN.md replaced, live URL verified.

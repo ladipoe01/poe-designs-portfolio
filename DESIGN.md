@@ -1,59 +1,59 @@
 ---
 name: Poe Designs
-description: Dark bold purple design index portfolio for Enoch Olakanmi
+description: Quiet editorial portfolio for Enoch Olakanmi, warm paper, serif display, olive accents
 colors:
-  ground: "#140722"
-  ground-deep: "#1d0b33"
-  violet: "#7c3aed"
-  violet-bright: "#a855f7"
-  lilac: "#cdb4ff"
-  ink: "#f7f2ff"
-  muted: "#c9bce0"
-  focus: "#ffd166"
+  paper: "#e9e6de"
+  paper-light: "#f3f1eb"
+  paper-deep: "#d9d8ce"
+  ink: "#20211e"
+  body: "#4c4e46"
+  muted: "#53544c"
+  olive: "#5a5e47"
+  olive-soft: "#b8bd9c"
+  interlude: "#4a4c43"
+  olive-pale: "#c4c9aa"
 typography:
   display:
-    fontFamily: "Anton, sans-serif"
-    fontWeight: 400
-    lineHeight: 0.92
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontWeight: 500
+    lineHeight: 1.02
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "DM Sans, system-ui, sans-serif"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.7
 rounded:
-  tile: "14px"
-  pill: "999px"
+  circle: "50%"
 components:
-  button-primary:
-    backgroundColor: "{colors.violet}"
-    textColor: "#ffffff"
-    rounded: "{rounded.pill}"
-    padding: "14px 24px"
-  button-ghost:
+  round-link:
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "14px 24px"
+    rounded: "{rounded.circle}"
+    size: "54px"
+  niche-icon:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.circle}"
+    size: "46px"
 ---
 
 ## Overview
-A design index you can open like drawers. Near black plum ground, electric violet fields, huge condensed type, numbered expandable niche rows.
+Quiet luxury editorial. Warm off-white paper, subtle grain, big quiet serif headlines with italic olive accent words, generous whitespace, thin rules, small caps meta labels. The dark purple poster world was rejected by Enoch on 2026-12-13 in favour of this feel, modelled on the Rebecca architecture portfolio language without copying its content or images.
 
 ## Colors
-Violet carries whole regions, marquee and actions. Lilac and muted are tinted from the violet hue, never gray.
+Paper grounds in three warm steps. Ink is near black green. Olive carries italic accents, rules and small signals only. One deep olive interlude band. No purple anywhere.
 
 ## Typography
-Anton for display, uppercase, stacked. Archivo for body and controls. Fonts self hosted in assets/fonts.
+Playfair Display 500/600 with italics for display. DM Sans for body, labels and controls. Both self hosted in assets/fonts as woff2. Kickers and meta labels are 10px DM Sans, letter spaced, uppercase.
 
 ## Layout
-Mobile first. Sticky top bar, hero, violet marquee, expandable niche index, about, contact. Hairline rules separate rows.
+Editorial margins, 11vw section padding on desktop, 6vw on mobile. Header with wordmark, small caps nav and a Let's talk link. Typographic hero with topline meta, eyebrow, serif headline, intro and round arrow link, index row at the base. Numbered section kickers with thin top rules. Expandable niche rows: number, serif title with italic last word, short line, round plus button. Panels hold description, honest samples line, and a ruled deliverables list, or piece figures from content.js when work lands.
 
 ## Elevation & Depth
-Flat tonal layering with violet radial fields. No decorative shadows or glass.
+Flat paper layering and hairline rules. No shadows, no glass, no gradients. Grain overlay at low opacity for paper feel.
 
 ## Shapes
-Pills for actions, 14px tiles, circular plus buttons that rotate open.
+Circles for arrow and plus controls. Square corners everywhere else. Tag chips are square with hairline borders.
 
 ## Components
-Expandable niche rows with aria-expanded, typographic coverage tiles until real pieces land, piece figures from content.js.
+Expandable niche rows with aria-expanded and inert panels. Round links. Text links with underline and arrow. Deliverables as numbered ruled rows. Piece figures with serif captions from content.js.
 
 ## Do's and Don'ts
-Do keep copy short with no em dashes. Do show only real work. Do not add fake clients, stats, testimonials, or a front-end section.
+Do keep copy short with no em dashes. Do show only real work. Do not add fake clients, stats, testimonials, stock imagery, or a front-end section. Do not bring back the dark purple world.
