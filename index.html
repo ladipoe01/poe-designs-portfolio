@@ -18,6 +18,7 @@
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
 
 <header class="site-header">
   <a class="wordmark" href="#top" aria-label="Poe Designs home">Poe Designs<span>.</span></a>
@@ -56,7 +57,7 @@
 
   <section class="intro" aria-labelledby="intro-title">
     <div class="intro-grid" data-reveal>
-      <h2 id="intro-title">A flyer gets <em>three seconds.</em><br>Make them count.</h2>
+      <h2 id="intro-title" data-reactive>A flyer gets <em>three seconds.</em><br>Make them count.</h2>
       <div class="intro-copy">
         <p>That is the whole job. Stop the scroll, stop the passerby, get the message in before attention moves on.</p>
         <p>I design for brands, churches, campaigns and communities. Bold type, clear hierarchy, files that print clean and post sharp.</p>
@@ -66,7 +67,7 @@
 
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-heading" data-reveal>
-      <h2 id="work-title">Pick your <em>poison.</em></h2>
+      <h2 id="work-title" data-reactive>Pick your <em>poison.</em></h2>
       <p>Fourteen niches. Open the one you came for.</p>
     </div>
     <div class="niche-list" id="niche-list"></div>
@@ -74,8 +75,9 @@
   </section>
 
   <section class="interlude" aria-label="Design principle">
+    <div class="section-shapes" aria-hidden="true"><span class="shape is-ring" data-depth="22"><i></i></span><span class="shape is-star" data-depth="-30"><i><svg viewBox="0 0 100 100"><path d="M50 0 61 35 98 24 68 47 92 76 58 64 50 100 42 64 8 76 32 47 2 24 39 35Z"/></svg></i></span><span class="shape is-plus" data-depth="38" data-flee><i><svg viewBox="0 0 60 60"><path d="M24 4h12v20h20v12H36v20H24V36H4V24h20Z"/></svg></i></span><span class="shape is-zig" data-depth="-18"><i><svg viewBox="0 0 180 42"><path d="M4 32 34 10 64 32 94 10 124 32 154 10 176 26" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></div>
     <div class="interlude-copy" data-reveal>
-      <h2>Your name is on it.<br><em>Look like you mean it.</em></h2>
+      <h2 data-reactive>Your name is on it.<br><em>Look like you mean it.</em></h2>
       <p>Church flyer or campaign billboard, same standard.</p>
     </div>
   </section>
@@ -83,18 +85,18 @@
   <section class="profile" id="about" aria-labelledby="about-title">
     <div class="profile-grid">
       <div class="profile-side" data-reveal>
-        <h2 id="about-title">The guy<br>behind <em>Poe.</em></h2>
+        <h2 id="about-title" data-reactive>The guy<br>behind <em>Poe.</em></h2>
         <p class="profile-tag">Enoch Olakanmi. Lagos. Designer first, everything else second.</p>
       </div>
       <div class="profile-content" data-reveal>
         <p class="profile-lead">Founder and Creative Designer at Poe Designs since January 2026. Creative Designer at Fixstant Universal Industries. Based in Lagos, working remotely for clients anywhere.</p>
         <div class="profile-details">
-          <div>
+          <div class="fact">
             <h3>Currently</h3>
             <p><strong>Poe Designs</strong><br>Founder and Creative Designer, 2026 to present</p>
             <p><strong>Fixstant Universal Industries</strong><br>Creative Designer</p>
           </div>
-          <div>
+          <div class="fact">
             <h3>Details</h3>
             <p><strong>Based</strong><br>Lagos, Nigeria</p>
             <p><strong>Languages</strong><br>English, Yoruba</p>
@@ -102,17 +104,18 @@
           </div>
         </div>
         <div class="skills">
-          <div aria-label="Tools: Photoshop, Illustrator, CorelDRAW and Canva"><span class="chip c1">PHOTOSHOP</span><span class="chip c2">ILLUSTRATOR</span><span class="chip c3">CORELDRAW</span><span class="chip c4">CANVA</span></div>
+          <div aria-label="Tools: Photoshop, Illustrator, CorelDRAW and Canva"><button type="button" class="chip c1">PHOTOSHOP</button><button type="button" class="chip c2">ILLUSTRATOR</button><button type="button" class="chip c3">CORELDRAW</button><button type="button" class="chip c4">CANVA</button></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-shapes" aria-hidden="true"><span class="shape cs-ring" data-depth="20"><i></i></span><span class="shape cs-star" data-depth="-28" data-flee><i><svg viewBox="0 0 100 100"><path d="M50 0 61 35 98 24 68 47 92 76 58 64 50 100 42 64 8 76 32 47 2 24 39 35Z"/></svg></i></span><span class="shape cs-dots" data-depth="12"><i></i></span><span class="shape cs-plus" data-depth="34"><i><svg viewBox="0 0 60 60"><path d="M24 4h12v20h20v12H36v20H24V36H4V24h20Z"/></svg></i></span></div>
     <div class="contact-main" data-reveal>
       <p class="contact-kick">Got something to design?</p>
-      <h2 id="contact-title">Let&rsquo;s make<br><em>it seen.</em></h2>
-      <a class="contact-email" href="mailto:enocholakanmi@gmail.com">enocholakanmi@gmail.com <span aria-hidden="true">&#8599;</span></a>
+      <h2 id="contact-title" data-reactive>Let&rsquo;s make<br><em>it seen.</em></h2>
+      <div class="email-row"><a class="contact-email" href="mailto:enocholakanmi@gmail.com">enocholakanmi@gmail.com <span aria-hidden="true">&#8599;</span></a><button type="button" class="copy-email" data-copy="enocholakanmi@gmail.com" aria-live="polite">Copy email</button></div>
       <a class="contact-email" href="https://wa.me/2349026804170" target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">&#8599;</span></a>
     </div>
     <ul class="socials" data-reveal>
@@ -124,6 +127,7 @@
     <div class="contact-bottom">
       <span>POE DESIGNS. ENOCH OLAKANMI.</span>
       <span>LAGOS, NIGERIA. <span id="year"></span></span>
+      <button type="button" class="to-top">Back to top <span aria-hidden="true">&#8593;</span></button>
     </div>
   </section>
 </main>
