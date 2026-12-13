@@ -43,17 +43,12 @@ a{color:inherit}
 .header-contact:hover span{transform:translate(2px,-2px)}
 
 /* Hero: purple poster */
-.hero{position:relative;color:var(--cream);padding:clamp(120px,16vh,170px) var(--pad) clamp(56px,8vh,90px);overflow:hidden;
+.hero{position:relative;color:var(--cream);padding:clamp(150px,20vh,210px) var(--pad) clamp(64px,9vh,100px);overflow:hidden;
   background:
     radial-gradient(52vw 40vw at 92% -10%,rgba(108,61,244,.85),rgba(108,61,244,0) 62%),
     radial-gradient(38vw 30vw at -6% 108%,rgba(255,90,60,.32),rgba(255,90,60,0) 60%),
     linear-gradient(155deg,var(--purple) 55%,var(--purple-deep))}
 .hero>*{max-width:var(--max);margin-left:auto;margin-right:auto}
-.hero-stickers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(26px,4vh,44px)}
-.sticker{font-size:11px;font-weight:700;letter-spacing:.14em;padding:8px 14px;border-radius:999px;animation:soft-in .8s var(--ease) both}
-.s-yellow{background:var(--yellow);color:var(--ink);transform:rotate(-2deg)}
-.s-coral{background:var(--coral);color:#fff;font-weight:700;transform:rotate(1.5deg);animation-delay:.08s}
-.s-teal{background:var(--teal);color:#fff;transform:rotate(-1deg);animation-delay:.16s}
 h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .hero h1{font-size:clamp(56px,11.5vw,168px);line-height:.95}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
@@ -62,8 +57,6 @@ h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;margin:0;te
 .hero h1 em{font-style:italic;color:var(--yellow)}
 @keyframes line-rise{from{transform:translateY(112%);filter:blur(7px);opacity:0}to{transform:translateY(0);filter:blur(0);opacity:1}}
 @keyframes soft-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.s-yellow{animation-name:sticker-in}.s-coral{animation-name:sticker-in}.s-teal{animation-name:sticker-in}
-@keyframes sticker-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 .hero-bottom{display:flex;flex-wrap:wrap;align-items:end;gap:clamp(24px,4vw,56px);margin-top:clamp(30px,5vh,52px);animation:soft-in .9s var(--ease) .45s both}
 .hero-bottom p{font-size:clamp(15px,1.4vw,18px);line-height:1.75;max-width:480px;color:rgba(255,246,233,.88);margin:0}
 .hero-bottom strong{color:var(--yellow)}
@@ -232,7 +225,7 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero h1 .line>span,.hero-bottom,.sticker{animation:none}
+  .hero h1 .line>span,.hero-bottom{animation:none}
   .hero-badge svg{animation:none}
   .marquee-track{animation:none;transform:none}
   .interlude::before{animation:none}
@@ -244,7 +237,7 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 
 /* Signature motion: the poster reacts to the hand */
 :root{--spring:cubic-bezier(.2,1.55,.32,1);--spring-soft:cubic-bezier(.22,1.35,.36,1)}
-.hero-stickers,.hero h1,.hero-bottom{position:relative;z-index:2}
+.hero h1,.hero-bottom{position:relative;z-index:2}
 .hero-shapes{position:absolute;inset:0;max-width:none;margin:0;pointer-events:none;z-index:1}
 .shape{position:absolute;display:block;translate:var(--px,0px) var(--py,0px);transition:translate .7s var(--ease)}
 .shape i{display:block;width:100%;height:100%}
@@ -271,10 +264,6 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .hero h1 .char{display:inline-block;transform-origin:50% 82%;transition:transform .55s var(--spring),color .3s;will-change:transform}
 .hero h1.settled .line{overflow:visible}
 .hero h1 .word{display:inline-block;white-space:nowrap}
-.sticker{--rot:0deg;--dx:0px;--dy:0px;--tilt:0deg;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot) + var(--tilt)));box-shadow:0 8px 22px rgba(20,8,54,.28);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;position:relative;z-index:3}
-.s-yellow{--rot:-2deg}.s-coral{--rot:1.5deg}.s-teal{--rot:-1deg}
-.sticker.dragging{cursor:grabbing;z-index:6;box-shadow:0 18px 34px rgba(20,8,54,.38)}
-.sticker.springing{transition:transform .75s var(--spring)}
 .btn,.header-contact{translate:var(--mx,0px) var(--my,0px);transition:transform .3s var(--ease),translate .55s var(--spring),background .3s,color .3s}
 .btn:active,.header-contact:active{scale:.96}
 .js-motion .marquee-track{animation:none;will-change:transform}
@@ -324,8 +313,8 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 }
 @media (prefers-reduced-motion:reduce){
   .shape i,.badge-star,.chip:hover{animation:none!important}
-  .shape,.hero h1 .char,.sticker,.btn,.header-contact,.niche-btn::before,.niche-num,.niche-title,.niche-icon,.niche-panel,.niche-body>*,.deliverables li,.piece,.contact-email,.socials a{transition:none!important}
-  .hero h1 .char,.sticker,.btn,.header-contact{transform:none!important;translate:none!important}
+  .shape,.hero h1 .char,.btn,.header-contact,.niche-btn::before,.niche-num,.niche-title,.niche-icon,.niche-panel,.niche-body>*,.deliverables li,.piece,.contact-email,.socials a{transition:none!important}
+  .hero h1 .char,.btn,.header-contact{transform:none!important;translate:none!important}
   .niche-btn:hover .niche-title,.niche-btn:hover .niche-num,.contact-email:hover,.socials a:hover{transform:none!important}
   .niche.open .niche-icon{transform:rotate(45deg)!important}
   .ink-layer{display:none!important}
@@ -358,4 +347,3 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
   .niche-body>*,.deliverables li,.piece{opacity:1!important}
 }
 
-.hero-stickers{z-index:4}

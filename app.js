@@ -120,31 +120,6 @@
       hero.addEventListener('pointerdown',function(e){lastPoint={x:e.clientX,y:e.clientY};paintLetters()},{passive:true});
     }
 
-    /* Stickers: drag them, they spring home */
-    document.querySelectorAll('.sticker').forEach(function(st){
-      var start=null;
-      st.addEventListener('pointerdown',function(e){
-        start={x:e.clientX,y:e.clientY,lastX:e.clientX,lastT:performance.now(),vx:0};
-        st.classList.remove('springing');st.classList.add('dragging');
-        try{st.setPointerCapture(e.pointerId)}catch(err){}
-      });
-      st.addEventListener('pointermove',function(e){
-        if(!start)return;
-        var now=performance.now(),dt=Math.max(1,now-start.lastT);
-        start.vx=(e.clientX-start.lastX)/dt;start.lastX=e.clientX;start.lastT=now;
-        var dx=e.clientX-start.x,dy=e.clientY-start.y;
-        st.style.setProperty('--dx',dx+'px');st.style.setProperty('--dy',dy+'px');
-        st.style.setProperty('--tilt',Math.max(-16,Math.min(16,dx*.07+start.vx*7))+'deg');
-      });
-      function release(){
-        if(!start)return;start=null;
-        st.classList.remove('dragging');st.classList.add('springing');
-        st.style.setProperty('--dx','0px');st.style.setProperty('--dy','0px');st.style.setProperty('--tilt','0deg');
-        setTimeout(function(){st.classList.remove('springing')},780);
-      }
-      st.addEventListener('pointerup',release);st.addEventListener('pointercancel',release);
-    });
-
     /* Magnetic controls */
     if(fine)document.querySelectorAll('.btn,.header-contact').forEach(function(el){
       el.addEventListener('pointermove',function(e){
