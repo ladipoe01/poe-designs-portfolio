@@ -546,3 +546,14 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .socials a:hover{color:#d52a38}
 .contact-bottom{border-top-color:var(--line);color:var(--muted)}
 .to-top{border-color:var(--line);color:var(--ink)}
+
+/* Waving line: smooth wave travelling, tucked behind the ring */
+.hero-shapes{z-index:0}
+.hero-grid{position:relative;z-index:2}
+.shape-zig{width:clamp(220px,26vw,380px);right:8vw;bottom:16%;opacity:.85;overflow:hidden}
+.shape-zig i{animation:none}
+.shape-zig svg{width:200%;max-width:none;animation:wave-travel 3.2s linear infinite}
+.shape-zig path{stroke:#27951e}
+@keyframes wave-travel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){.shape-zig{right:-30px;bottom:8%}}
+@media(prefers-reduced-motion:reduce){.shape-zig svg{animation:none}}
