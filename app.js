@@ -95,6 +95,26 @@
     if(Math.abs(dx)<40)return;
     lbIdx=(lbIdx+(dx<0?1:-1)+lbItems.length)%lbItems.length;lbShow();
   },{passive:true});
+  /* Theme toggle: device default until the visitor chooses */
+  var themeBtn=document.getElementById('theme-toggle');
+  function paintThemeBtn(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(themeBtn){themeBtn.innerHTML=dark?'&#9728;':'&#9789;';
+      themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
+  }
+  paintThemeBtn();
+  if(themeBtn)themeBtn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('poe-theme',next);}catch(e){}
+    paintThemeBtn();
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){
+    var saved=null;try{saved=localStorage.getItem('poe-theme');}catch(err){}
+    if(saved!=='light'&&saved!=='dark'){
+      document.documentElement.setAttribute('data-theme',e.matches?'dark':'light');paintThemeBtn();
+    }
+  });
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced&&'IntersectionObserver' in window){
     document.documentElement.classList.add('js-motion');

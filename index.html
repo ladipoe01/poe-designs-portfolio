@@ -14,6 +14,11 @@
 <link rel="preload" href="assets/fonts/dmsans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dmsans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>
+(function(){try{var t=localStorage.getItem('poe-theme');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -27,6 +32,7 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch colour theme" title="Light / dark">&#9789;</button>
   <a class="header-contact" href="https://wa.me/2349026804170" target="_blank" rel="noopener">Let&rsquo;s talk <span aria-hidden="true">&#8599;</span></a>
 </header>
 

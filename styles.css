@@ -11,7 +11,7 @@
   /* Poe Designs brand navy, sampled from Enoch's original logo: #151c6a */
   --purple:#151c6a; --purple-deep:#0b1045; --violet:#2f56d6;
   --coral:#d93415; --yellow:#ffc61a; --teal:#0b7a79; --pink:#e85d9e; --green:#1f7a4d;
-  --cream:#f5f7ff; --cream2:#e7ebff; --ink:#10143d; --body:#343a63; --muted:#5d6390;
+  --cream:#f5f7ff; --paper:#f5f7ff; --cream2:#e7ebff; --ink:#10143d; --body:#343a63; --muted:#5d6390;
   --line:rgba(16,20,61,.16);
   --serif:'Playfair Display',Georgia,serif;
   --sans:'DM Sans',system-ui,Arial,sans-serif;
@@ -20,9 +20,9 @@
   --max:1440px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-color:var(--violet) var(--cream)}
+html{scroll-behavior:smooth;scrollbar-color:var(--violet) var(--paper)}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--paper);transition:background .4s,color .4s;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--yellow);color:var(--ink)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
@@ -149,7 +149,7 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .noscript{color:var(--muted)}
 
 /* Interlude: yellow poster */
-.interlude{position:relative;overflow:hidden;background:
+.interlude{--ink:#10143d;position:relative;overflow:hidden;background:
   radial-gradient(46vw 32vw at 94% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),
   var(--yellow);color:var(--ink);padding-top:clamp(76px,12vh,130px);padding-bottom:clamp(76px,12vh,130px)}
 .interlude::before{content:"";position:absolute;inset:-12% 0;background-image:radial-gradient(rgba(16,20,61,.16) 1.2px,transparent 1.6px);background-size:26px 26px;opacity:.4;pointer-events:none}
@@ -467,3 +467,16 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 
 .lb-fig video{max-width:min(1100px,92vw);max-height:82vh;width:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000}
 .lb-fig img[hidden],.lb-fig video[hidden]{display:none}
+
+/* Dark mode: follows device by default, toggle overrides */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#070b2e; --cream2:#151c6a; --ink:#f5f7ff; --body:#c9cff5; --muted:#9aa3d9;
+  --line:rgba(245,247,255,.18); --violet:#7db4ff;
+}
+:root[data-theme="dark"] .grain{opacity:.05;mix-blend-mode:screen}
+:root[data-theme="dark"] .piece img{background:#151c6a}
+.theme-toggle{background:rgba(245,247,255,.14);color:var(--cream);border:1px solid rgba(245,247,255,.4);
+  width:42px;height:42px;border-radius:999px;cursor:pointer;font-size:17px;line-height:1;
+  display:grid;place-items:center;margin-right:12px;transition:transform .3s,background .3s;flex:none}
+.theme-toggle:hover{background:rgba(245,247,255,.3);transform:rotate(-12deg) scale(1.06)}
