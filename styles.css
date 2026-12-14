@@ -977,3 +977,10 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .profile{padding-bottom:28px}
   .contact{padding-top:28px}
 }
+
+/* PC invert: profile details left, heading right. Contact heading stays left */
+@media(min-width:901px){
+  .profile-grid{grid-template-columns:1.15fr .85fr}
+  .profile-side{order:2}
+  .profile-main{order:1}
+}
