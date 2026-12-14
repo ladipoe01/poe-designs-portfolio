@@ -898,3 +898,11 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   -webkit-background-clip:text;background-clip:text}
 @keyframes remembered-vibe{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+.hero h1 em .char{
+  font-family:var(--serif);font-style:italic;font-weight:600;
+  background:linear-gradient(92deg,#2a38d5,#d52a38 60%,#27951e);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+:root[data-theme="dark"] .hero h1 em .char{
+  background:linear-gradient(92deg,#8f98ec,#ff5a68 60%,#5fd653);
+  -webkit-background-clip:text;background-clip:text}
