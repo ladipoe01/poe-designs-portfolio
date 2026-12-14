@@ -149,7 +149,7 @@
     picks.forEach(function(p,i){
       var card=document.createElement('div');card.className='hero-card';
       card.style.setProperty('--a',(i*360/picks.length)+'deg');
-      var img=document.createElement('img');img.src=p[0];img.alt=p[1];img.loading=i<4?'eager':'lazy';
+      var img=document.createElement('img');img.src=p[0];img.alt=p[1];img.loading='eager';img.decoding='async';
       card.appendChild(img);ring.appendChild(card);
     });
     function radius(){
