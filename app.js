@@ -105,9 +105,22 @@
   paintThemeBtn();
   if(themeBtn)themeBtn.addEventListener('click',function(){
     var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('poe-theme',next);}catch(e){}
-    paintThemeBtn();
+    function apply(){
+      document.documentElement.setAttribute('data-theme',next);
+      try{localStorage.setItem('poe-theme',next);}catch(e){}
+      paintThemeBtn();
+    }
+    if(!document.startViewTransition||window.matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return;}
+    var r=themeBtn.getBoundingClientRect();
+    var x=r.left+r.width/2,y=r.top+r.height/2;
+    var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    var vt=document.startViewTransition(apply);
+    vt.ready.then(function(){
+      document.documentElement.animate(
+        {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},
+        {duration:650,easing:'cubic-bezier(.16,1,.3,1)',pseudoElement:'::view-transition-new(root)'}
+      );
+    }).catch(function(){});
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){
     var saved=null;try{saved=localStorage.getItem('poe-theme');}catch(err){}

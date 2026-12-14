@@ -606,3 +606,11 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .hero-card{width:118px}
   .pieces{gap:16px 10px}
 }
+
+/* Logo never shifts on theme switch */
+.wordmark img{width:34px;height:34px;object-fit:contain;flex:none}
+@media(max-width:760px){.wordmark img{width:28px;height:28px}}
+/* Circular theme reveal expanding from the toggle button */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
