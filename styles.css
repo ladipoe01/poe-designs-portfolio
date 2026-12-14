@@ -869,3 +869,8 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .hero h1{font-size:clamp(50px,14.5vw,70px)}
   .hero-bottom p{font-size:15.5px}
 }
+
+@media(max-width:760px){
+  .hero-carousel{margin-top:2px;height:250px}
+  .hero-grid{gap:4px}
+}

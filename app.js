@@ -180,7 +180,7 @@
         else vel*=0.97;
         angle+=vel;
       }
-      ring.style.transform='rotateX(-8deg) rotateZ(-4deg) rotateY('+angle+'deg)';
+      ring.style.transform=(innerWidth<=760?'rotateY('+angle+'deg)':'rotateX(-8deg) rotateZ(-4deg) rotateY('+angle+'deg)');
       requestAnimationFrame(spin);
     })();
   })();
