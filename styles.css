@@ -739,3 +739,16 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .marquee-set span{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
 .contact-kick{color:#d52a38}
 :root[data-theme="dark"] .contact-kick{color:#ff8f99}
+
+/* Contact ending: heading fills its column, cards staggered */
+.contact-grid{align-items:stretch}
+.contact-main{display:flex;flex-direction:column;justify-content:center}
+.contact h2{font-size:clamp(72px,9.5vw,150px);line-height:.94}
+.contact-side .link-cards{gap:14px}
+.contact-side .link-card:nth-child(even){transform:translateX(26px) rotate(.5deg)}
+.contact-side .link-card:nth-child(odd){transform:rotate(-.5deg)}
+.contact-side .link-card:hover{transform:translateX(10px) translateY(-4px) rotate(0deg)}
+@media(max-width:900px){
+  .contact h2{font-size:clamp(56px,15vw,84px)}
+  .contact-side .link-card:nth-child(even){transform:translateX(12px) rotate(.5deg)}
+}
