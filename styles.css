@@ -791,3 +791,36 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .note{width:calc(33.333% - 8px);font-size:10.5px;padding:9px 9px 12px}
   .note-yellow{width:calc(33.333% - 8px)}
 }
+
+/* Cards never enter each other */
+.link-cards>*{min-width:0}
+.link-card{min-width:0;overflow:hidden}
+.lc-text{min-width:0}
+.lc-text b,.lc-text small{overflow-wrap:anywhere}
+.contact-side .lc-icon{width:48px;height:48px;font-size:16px;border-radius:14px}
+.contact-side .lc-arrow{width:40px;height:40px;font-size:15px}
+.contact-side .lc-text b{font-size:19px}
+.contact-side .link-card{gap:13px;padding:17px 18px}
+/* Crownz style ending panel */
+.contact-main{
+  background:
+    radial-gradient(120% 90% at 85% 0%,rgba(64,156,255,.85),rgba(64,156,255,0) 55%),
+    radial-gradient(90% 80% at 0% 100%,rgba(42,56,213,.9),rgba(42,56,213,0) 60%),
+    linear-gradient(155deg,#0b1045 0%,#151c6a 45%,#050505 100%);
+  color:#ffffff;border-radius:36px;padding:clamp(30px,4vw,52px);
+  align-items:flex-start;justify-content:center;min-height:100%;
+  box-shadow:0 30px 60px rgba(11,16,69,.35)}
+.contact .contact-kick{color:rgba(255,255,255,.75);font-family:var(--sans);font-style:normal;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.contact h2{color:#ffffff;font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-transform:uppercase;font-size:clamp(46px,5.6vw,84px);line-height:1.04}
+.contact h2 em{color:#ffffff}
+.say-email{display:inline-flex;align-items:center;margin-top:30px;padding:14px 24px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14.5px;background:rgba(5,5,5,.25);transition:background .3s,transform .3s}
+.say-email:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.say-btn{display:inline-block;margin-top:16px;padding:15px 44px;border-radius:16px;background:#2f9bff;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 14px 30px rgba(47,155,255,.45);transition:transform .3s,box-shadow .3s}
+.say-btn:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(47,155,255,.55)}
+.social-circles{list-style:none;display:flex;gap:16px;justify-content:center;padding:0;margin:36px auto 8px}
+.social-circles a{width:58px;height:58px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:50%;color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:16px;transition:transform .3s var(--spring-soft),background .3s,color .3s}
+.social-circles a:hover{transform:translateY(-4px) rotate(-6deg);background:#151c6a;color:#ffffff}
+@media(max-width:760px){
+  .contact h2{font-size:clamp(40px,12vw,58px)}
+  .say-email{font-size:13px;padding:12px 18px}
+}
