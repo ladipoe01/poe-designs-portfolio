@@ -10,7 +10,7 @@
 :root{
   /* Poe Designs brand navy, sampled from Enoch's original logo: #151c6a */
   --purple:#151c6a; --purple-deep:#0b1045; --violet:#2f56d6;
-  --coral:#d52a38; --yellow:#ffc61a; --teal:#27951e; --pink:#e16a74; --green:#1c6a15;
+  --coral:#d52a38; --yellow:#2a38d5; --teal:#27951e; --pink:#e16a74; --green:#1c6a15;
   --cream:#f5f7ff; --paper:#f5f7ff; --cream2:#e7ebff; --ink:#10143d; --body:#343a63; --muted:#5d6390;
   --line:rgba(16,20,61,.16);
   --serif:'Playfair Display',Georgia,serif;
@@ -670,7 +670,7 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .note:hover{transform:rotate(0deg) translateY(-5px) scale(1.03)}
 .note-red{background:#d52a38;color:#fff;transform:rotate(-2.4deg)}
 .note-white{background:#ffffff;color:#151c6a;transform:rotate(1.6deg)}
-.note-yellow{background:#ffe98a;color:#3a3205;transform:rotate(-1.2deg)}
+.note-yellow{background:#dbe4ff;color:#3a3205;transform:rotate(-1.2deg)}
 :root[data-theme="dark"] .note-white{background:#f5f7ff}
 @media(max-width:760px){
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px}

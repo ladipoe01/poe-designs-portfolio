@@ -207,7 +207,7 @@
     }
   }
   if(!reduced){
-    var palette=['#ffc61a','#6a74e1','#e16a74','#74e16a','#f5f7ff','#2a38d5'];
+    var palette=['#2a38d5','#6a74e1','#e16a74','#74e16a','#f5f7ff','#2a38d5'];
     var fine=window.matchMedia('(pointer:fine)').matches;
     var layer=document.createElement('div');layer.className='ink-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
 
