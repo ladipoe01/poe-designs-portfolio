@@ -914,3 +914,10 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 :root[data-theme="dark"] .hero h1 .em-char{
   background:linear-gradient(92deg,#8f98ec,#ff5a68 60%,#5fd653);
   -webkit-background-clip:text;background-clip:text}
+
+.hero-carousel{perspective:1900px;overflow:visible}
+.hero-card{width:clamp(128px,13.5vw,168px)}
+@media(max-width:760px){
+  .hero-card{width:118px}
+  .hero-carousel{perspective:1400px}
+}
