@@ -723,3 +723,17 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .contact-side .link-cards{grid-template-columns:1fr;max-width:none}
 .contact-side .link-card-dark{grid-column:auto}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+/* Idahor style premium grotesque display type */
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/intertight-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/intertight-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/intertight-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/intertight-800i.woff2") format("woff2");font-weight:800;font-style:italic;font-display:swap}
+:root{--display:"Inter Tight","DM Sans",sans-serif}
+.hero h1,.intro h2,.work-heading h2,.profile h2,.interlude h2,.contact h2,.niche-title,.lc-text b,.hero-stats b{
+  font-family:var(--display);font-weight:800;letter-spacing:-.045em}
+.hero h1{line-height:.96}
+.hero h1 em,.intro h2 em,.work-heading h2 em,.profile h2 em,.interlude h2 em,.contact h2 em,.niche-title em{
+  font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.wordmark{font-family:var(--display);font-weight:800;letter-spacing:-.03em}
+.marquee-set span{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
