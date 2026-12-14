@@ -760,3 +760,15 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .profile h2{font-size:clamp(64px,8.5vw,132px);line-height:.96}
 .profile-lede{font-size:19px;margin-top:24px}
 @media(max-width:900px){.profile h2{font-size:clamp(52px,14vw,80px)}}
+
+/* Contact cards: one, then two, then two, then one */
+.contact-side .link-cards{grid-template-columns:1fr 1fr}
+.contact-side .link-card{transform:none}
+.contact-side .link-card-dark{grid-column:1/-1}
+.contact-side .link-card:last-child{grid-column:1/-1}
+.contact-side .link-card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.contact h2{font-size:clamp(64px,8vw,124px)}
+@media(max-width:760px){
+  .contact-side .link-cards{grid-template-columns:1fr}
+  .contact-side .link-card-dark,.contact-side .link-card:last-child{grid-column:auto}
+}
