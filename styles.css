@@ -951,3 +951,7 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 :root[data-theme="dark"] .btn-yellow,
 :root[data-theme="dark"] .header-contact{color:#ffffff}
 .interlude h2 em{color:#a8c8ff}
+.hero{padding-top:132px}
+.hero-role{margin-bottom:20px}
+.hero-bottom{margin-top:26px}
+@media(max-width:760px){.hero{padding-top:104px}}
