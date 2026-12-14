@@ -15,7 +15,7 @@
     var right='';
     if(pieces.length){
       right='<div class="pieces">'+pieces.map(function(p){
-        return '<figure class="piece"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"><figcaption><b>'+esc(p.title)+'</b>'+(p.year?' &middot; '+esc(p.year):'')+(p.note?'<br>'+esc(p.note):'')+'</figcaption></figure>';
+        return '<figure class="piece"><button type="button" class="piece-open" data-full="'+esc(p.image)+'" data-title="'+esc(p.title)+'" data-note="'+esc(p.note||'')+'" aria-label="View full design: '+esc(p.title)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"><span class="piece-zoom" aria-hidden="true">View full</span></button><figcaption><b>'+esc(p.title)+'</b>'+(p.year?' &middot; '+esc(p.year):'')+(p.note?'<br>'+esc(p.note):'')+'</figcaption></figure>';
       }).join('')+'</div>';
     }else{
       right='<ul class="deliverables" aria-label="What you receive">'+n.deliverables.map(function(d,j){
@@ -39,6 +39,60 @@
       btn.setAttribute('aria-expanded',String(open));panel.inert=!open;
     });
   });
+
+  /* Full picture lightbox: click any piece to see it uncropped */
+  var lb=document.createElement('div');lb.className='lightbox';lb.hidden=true;
+  lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Full design view');
+  lb.innerHTML='<button type="button" class="lb-close" aria-label="Close">&times;</button>'+
+    '<button type="button" class="lb-prev" aria-label="Previous design">&#8249;</button>'+
+    '<figure class="lb-fig"><img alt=""><figcaption><b></b><span></span></figcaption></figure>'+
+    '<button type="button" class="lb-next" aria-label="Next design">&#8250;</button>'+
+    '<p class="lb-count"></p>';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector('img'),lbTitle=lb.querySelector('figcaption b'),
+      lbNote=lb.querySelector('figcaption span'),lbCount=lb.querySelector('.lb-count');
+  var lbItems=[],lbIdx=0,lbReturn=null;
+  function lbShow(){
+    var it=lbItems[lbIdx];if(!it)return;
+    lbImg.src=it.getAttribute('data-full');
+    lbImg.alt=it.getAttribute('data-title');
+    lbTitle.textContent=it.getAttribute('data-title');
+    lbNote.textContent=it.getAttribute('data-note')||'';
+    lbCount.textContent=(lbIdx+1)+' / '+lbItems.length;
+  }
+  function lbOpen(btn){
+    var panel=btn.closest('.niche-panel');
+    lbItems=Array.prototype.slice.call((panel||document).querySelectorAll('.piece-open'));
+    lbIdx=Math.max(0,lbItems.indexOf(btn));lbReturn=btn;
+    lb.hidden=false;document.body.style.overflow='hidden';lbShow();
+    lb.querySelector('.lb-close').focus();
+  }
+  function lbClose(){
+    lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');
+    if(lbReturn)lbReturn.focus();
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.piece-open'):null;
+    if(btn){lbOpen(btn);return;}
+    if(e.target===lb)lbClose();
+  });
+  lb.querySelector('.lb-close').addEventListener('click',lbClose);
+  lb.querySelector('.lb-prev').addEventListener('click',function(){lbIdx=(lbIdx-1+lbItems.length)%lbItems.length;lbShow();});
+  lb.querySelector('.lb-next').addEventListener('click',function(){lbIdx=(lbIdx+1)%lbItems.length;lbShow();});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')lbClose();
+    else if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbItems.length)%lbItems.length;lbShow();}
+    else if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbItems.length;lbShow();}
+  });
+  var touchX=null;
+  lb.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+    if(Math.abs(dx)<40)return;
+    lbIdx=(lbIdx+(dx<0?1:-1)+lbItems.length)%lbItems.length;lbShow();
+  },{passive:true});
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced&&'IntersectionObserver' in window){
     document.documentElement.classList.add('js-motion');
