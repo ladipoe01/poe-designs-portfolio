@@ -945,3 +945,5 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .hero-card{width:104px}
   .hero-carousel{height:230px;overflow:hidden}
 }
+.hero-card{overflow:visible}
+.hero-card img{border-radius:14px}
