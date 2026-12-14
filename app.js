@@ -115,6 +115,58 @@
       document.documentElement.setAttribute('data-theme',e.matches?'dark':'light');paintThemeBtn();
     }
   });
+  /* 3D spinning ring of selected designs */
+  (function(){
+    var host=document.getElementById('hero-carousel');if(!host)return;
+    var picks=[
+      ['assets/work/vanta-hero.jpg','VANTA brand identity'],
+      ['assets/work/pray-and-praise.jpg','Pray and Praise poster'],
+      ['assets/work/cruise-control.jpg','Cruise Control poster'],
+      ['assets/work/tropical-paradise-picnic.jpg','Tropical Paradise picnic poster'],
+      ['assets/work/poe-portrait-poster.jpg','Poe portrait poster'],
+      ['assets/work/from-campus-to-cashflow.jpg','From Campus to Cashflow poster'],
+      ['assets/work/in-his-vineyard.jpg','In His Vineyard church flyer'],
+      ['assets/work/paddy-yo-for-su-26.jpg','Paddy-Yo campaign poster'],
+      ['assets/work/coffee-break-flyer.jpg','Coffee break flyer'],
+      ['assets/work/super-poe.jpg','Super Poe poster']
+    ];
+    var ring=document.createElement('div');ring.className='hero-ring';host.appendChild(ring);
+    picks.forEach(function(p,i){
+      var card=document.createElement('div');card.className='hero-card';
+      card.style.setProperty('--a',(i*360/picks.length)+'deg');
+      var img=document.createElement('img');img.src=p[0];img.alt=p[1];img.loading=i<4?'eager':'lazy';
+      card.appendChild(img);ring.appendChild(card);
+    });
+    function radius(){
+      var w=host.clientWidth;
+      var r=Math.max(240,Math.min(520,w*0.42));
+      ring.style.setProperty('--r',r+'px');
+      host.querySelectorAll('.hero-card').forEach(function(c){c.style.setProperty('--r',r+'px');});
+    }
+    radius();window.addEventListener('resize',radius);
+    var angle=0,vel=0.25,dragging=false,lastX=0,paused=false;
+    host.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;vel=0;host.setPointerCapture(e.pointerId);});
+    host.addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      var dx=e.clientX-lastX;lastX=e.clientX;
+      angle+=dx*0.35;vel=dx*0.35;
+    });
+    function endDrag(){dragging=false;}
+    host.addEventListener('pointerup',endDrag);
+    host.addEventListener('pointercancel',endDrag);
+    host.addEventListener('mouseenter',function(){paused=true;});
+    host.addEventListener('mouseleave',function(){paused=false;});
+    var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function spin(){
+      if(!dragging){
+        if(!paused&&!reduceMotion)vel+=(0.25-vel)*0.02;
+        else vel*=0.95;
+        angle+=vel;
+      }
+      ring.style.transform='rotateY('+angle+'deg)';
+      requestAnimationFrame(spin);
+    })();
+  })();
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced&&'IntersectionObserver' in window){
     document.documentElement.classList.add('js-motion');
