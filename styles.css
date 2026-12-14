@@ -826,3 +826,6 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 }
 .contact-side .link-cards{gap:16px;width:100%}
 .contact-side .link-card{width:100%;box-sizing:border-box}
+
+.contact h2{font-family:var(--display);font-weight:800;letter-spacing:-.028em;text-transform:none;font-size:clamp(58px,7vw,112px);line-height:.96}
+.contact h2 em{font-family:var(--serif);font-weight:500;color:#ff8f99}
