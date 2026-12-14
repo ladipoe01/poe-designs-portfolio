@@ -214,7 +214,7 @@
     /* Hero letters: ink blocks that jump under the hand */
     var h1=document.getElementById('hero-title');var chars=[];
     if(h1){
-      h1.setAttribute('aria-label','I make brands loud.');
+      h1.setAttribute('aria-label','Designed to be remembered.');
       h1.querySelectorAll('.line > span').forEach(function(line){
         var nodes=Array.prototype.slice.call(line.childNodes);
         line.textContent='';line.setAttribute('aria-hidden','true');
@@ -225,8 +225,7 @@
             if(/^\s+$/.test(word)){line.appendChild(document.createTextNode(' '));return}
             var wrap=document.createElement('span');wrap.className='word';
             word.split('').forEach(function(ch){
-              var s=document.createElement('span');s.className='char';
-              if(isEm)s.style.fontStyle='italic';
+              var s=document.createElement('span');s.className=isEm?'char em-char':'char';
               s.textContent=ch;wrap.appendChild(s);chars.push(s);
             });
             line.appendChild(wrap);
