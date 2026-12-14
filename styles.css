@@ -929,3 +929,12 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 
 .hero-card{backface-visibility:visible;background:transparent}
 .hero-card img{backface-visibility:visible}
+
+/* Yellow dropped: blue ribbon takes over */
+:root{--yellow:#2a38d5}
+.btn-yellow,.header-contact{background:#2a38d5;color:#ffffff;box-shadow:0 14px 30px rgba(42,56,213,.35)}
+.btn-yellow:hover,.header-contact:hover{background:#d52a38;color:#ffffff}
+.hero h1 .em-char{-webkit-text-fill-color:#2a38d5;color:#2a38d5}
+:root[data-theme="dark"] .hero h1 .em-char{-webkit-text-fill-color:#8f98ec;color:#8f98ec}
+.wordmark span{color:#d52a38}
+.marquee-set i{color:#ff8f99}
