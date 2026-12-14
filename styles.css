@@ -704,3 +704,22 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .link-cards{margin-left:0;margin-right:auto}
 .link-card-dark .lc-text small{color:rgba(255,255,255,.85)}
 .open-pill{margin-left:0}
+
+/* Compact hero */
+.hero{padding-top:clamp(104px,13vh,140px);padding-bottom:clamp(48px,7vh,80px)}
+.hero h1{font-size:clamp(48px,6.4vw,96px)}
+.hero-bottom{margin-top:20px}
+.hero-stats{margin-top:24px;padding-top:16px;gap:14px 28px}
+.hero-stats b{font-size:24px}
+.sticky-notes{margin-top:22px;gap:12px}
+.note{width:150px;padding:13px 13px 17px;font-size:12.5px}
+@media(max-width:760px){
+  .hero{padding-top:92px}
+  .hero h1{font-size:clamp(44px,13.5vw,62px)}
+  .note{width:calc(50% - 6px)}
+}
+/* Contact: heading left, link cards right */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.contact-side .link-cards{grid-template-columns:1fr;max-width:none}
+.contact-side .link-card-dark{grid-column:auto}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
