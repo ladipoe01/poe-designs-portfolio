@@ -10,7 +10,7 @@
 :root{
   /* Poe Designs brand navy, sampled from Enoch's original logo: #151c6a */
   --purple:#151c6a; --purple-deep:#0b1045; --violet:#2f56d6;
-  --coral:#d93415; --yellow:#ffc61a; --teal:#0b7a79; --pink:#e85d9e; --green:#1f7a4d;
+  --coral:#d52a38; --yellow:#ffc61a; --teal:#27951e; --pink:#e16a74; --green:#1c6a15;
   --cream:#f5f7ff; --paper:#f5f7ff; --cream2:#e7ebff; --ink:#10143d; --body:#343a63; --muted:#5d6390;
   --line:rgba(16,20,61,.16);
   --serif:'Playfair Display',Georgia,serif;
@@ -101,13 +101,13 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .work-heading p{max-width:280px;color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 12px}
 .niche-list{border-top:2px solid var(--ink)}
 .niche{border-bottom:2px solid var(--ink);--accent:var(--violet)}
-.niche:nth-child(7n+1){--accent:var(--violet)}
-.niche:nth-child(7n+2){--accent:var(--coral)}
-.niche:nth-child(7n+3){--accent:#96680a}
-.niche:nth-child(7n+4){--accent:var(--teal)}
-.niche:nth-child(7n+5){--accent:#c93372}
-.niche:nth-child(7n+6){--accent:var(--green)}
-.niche:nth-child(7n+7){--accent:#2f56d6}
+.niche:nth-child(7n+1){--accent:#2a38d5}
+.niche:nth-child(7n+2){--accent:#d52a38}
+.niche:nth-child(7n+3){--accent:#27951e}
+.niche:nth-child(7n+4){--accent:#151c6a}
+.niche:nth-child(7n+5){--accent:#951e27}
+.niche:nth-child(7n+6){--accent:#4a57c9}
+.niche:nth-child(7n+7){--accent:#1c6a15}
 .niche h3{margin:0}
 .niche-btn{width:100%;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:clamp(14px,3vw,36px);background:none;border:0;color:inherit;text-align:left;padding:clamp(22px,3.4vh,34px) 6px;cursor:pointer;font:inherit;border-radius:14px;transition:background .35s}
 .niche-btn:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
@@ -176,13 +176,13 @@ section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .skills div{display:flex;gap:9px;flex-wrap:wrap}
 .chip{font-size:11px;font-weight:700;letter-spacing:.13em;padding:10px 16px;border-radius:999px;color:#fff;transition:transform .3s var(--ease)}
 .chip:hover{transform:translateY(-3px) rotate(-2deg)}
-.c1{background:var(--violet)}.c2{background:var(--coral)}.c3{background:var(--teal)}.c4{background:#96680a}
+.c1{background:#2a38d5}.c2{background:#d52a38}.c3{background:#27951e}.c4{background:#151c6a}
 
 /* Contact: back to purple */
 .contact{color:var(--cream);padding-top:clamp(76px,12vh,120px);padding-bottom:36px;scroll-margin-top:20px;
   background:
-    radial-gradient(48vw 34vw at 6% 0%,rgba(255,122,182,.4),rgba(255,122,182,0) 58%),
-    radial-gradient(42vw 30vw at 100% 90%,rgba(255,90,60,.34),rgba(255,90,60,0) 60%),
+    radial-gradient(48vw 34vw at 6% 0%,rgba(213,42,56,.38),rgba(213,42,56,0) 58%),
+    radial-gradient(42vw 30vw at 100% 90%,rgba(39,149,30,.3),rgba(39,149,30,0) 60%),
     linear-gradient(160deg,var(--purple),var(--purple-deep) 75%)}
 .contact-kick{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,25px);color:var(--yellow);margin:0 0 18px}
 .contact h2{font-size:clamp(58px,10.5vw,152px);line-height:.95}
@@ -410,7 +410,7 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .email-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:clamp(40px,6vh,60px)}
 .email-row .contact-email{margin-top:0}
 .copy-email{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .45s var(--spring),background .3s,color .3s}
-.copy-email:hover{transform:translateY(-3px) rotate(-2deg);background:#c93372;color:#fff}
+.copy-email:hover{transform:translateY(-3px) rotate(-2deg);background:#951e27;color:#fff}
 .copy-email:active{scale:.94}
 .copy-email.copied{background:var(--teal);color:#fff}
 .socials li:nth-child(1) a:hover{color:#7db4ff;border-bottom-color:#7db4ff}
