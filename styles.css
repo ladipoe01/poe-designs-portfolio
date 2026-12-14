@@ -658,8 +658,6 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 /* Smooth on low RAM PCs: cheaper paint, no blend grain, lighter shadows */
 .grain{mix-blend-mode:normal;opacity:.035}
 .hero-card{box-shadow:0 14px 30px rgba(16,20,61,.22)}
-section{content-visibility:auto;contain-intrinsic-size:auto 600px}
-.hero,.marquee{content-visibility:visible}
 
 /* Aise inspired: role label, stats, sticky notes */
 .hero-role{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:0 0 18px}
