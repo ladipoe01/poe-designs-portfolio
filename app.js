@@ -139,12 +139,12 @@
     });
     function radius(){
       var w=host.clientWidth;
-      var r=Math.max(240,Math.min(520,w*0.42));
+      var r=Math.max(200,Math.min(380,w*0.52));
       ring.style.setProperty('--r',r+'px');
       host.querySelectorAll('.hero-card').forEach(function(c){c.style.setProperty('--r',r+'px');});
     }
     radius();window.addEventListener('resize',radius);
-    var angle=0,vel=0.25,dragging=false,lastX=0,paused=false;
+    var angle=0,vel=0.12,dragging=false,lastX=0,paused=false;
     host.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;vel=0;host.setPointerCapture(e.pointerId);});
     host.addEventListener('pointermove',function(e){
       if(!dragging)return;
@@ -159,11 +159,11 @@
     var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     (function spin(){
       if(!dragging){
-        if(!paused&&!reduceMotion)vel+=(0.25-vel)*0.02;
-        else vel*=0.95;
+        if(!paused&&!reduceMotion)vel+=(0.12-vel)*0.012;
+        else vel*=0.97;
         angle+=vel;
       }
-      ring.style.transform='rotateY('+angle+'deg)';
+      ring.style.transform='rotateX(-8deg) rotateZ(-4deg) rotateY('+angle+'deg)';
       requestAnimationFrame(spin);
     })();
   })();
