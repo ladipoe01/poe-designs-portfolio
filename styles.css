@@ -640,3 +640,23 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 :root[data-theme="dark"] .header-contact{color:#10143d}
 :root[data-theme="dark"] .btn-yellow{color:#10143d}
 :root[data-theme="dark"] .copy-email{color:#10143d}
+
+/* Top-left logo fix: hidden mark must not take space */
+.wordmark img.logo-dark{display:none}
+:root[data-theme="dark"] .wordmark img.logo-dark{display:block}
+:root[data-theme="dark"] .wordmark img.logo-light{display:none}
+.wordmark{gap:9px}
+/* Shapes stop crowding the headline */
+.shape-star{right:30vw;top:10%;opacity:.85}
+.shape-plus{left:auto;right:44vw;top:11%}
+.shape-dots{opacity:.35}
+@media(max-width:760px){
+  .shape-star{right:16vw;top:8%}
+  .shape-plus{right:34vw;top:7.5%}
+  .wordmark{font-size:18px;gap:7px}
+}
+/* Smooth on low RAM PCs: cheaper paint, no blend grain, lighter shadows */
+.grain{mix-blend-mode:normal;opacity:.035}
+.hero-card{box-shadow:0 14px 30px rgba(16,20,61,.22)}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.hero,.marquee{content-visibility:visible}

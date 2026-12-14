@@ -118,7 +118,7 @@
     vt.ready.then(function(){
       document.documentElement.animate(
         {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},
-        {duration:650,easing:'cubic-bezier(.16,1,.3,1)',pseudoElement:'::view-transition-new(root)'}
+        {duration:520,easing:'cubic-bezier(.16,1,.3,1)',pseudoElement:'::view-transition-new(root)'}
       );
     }).catch(function(){});
   });
@@ -170,8 +170,12 @@
     host.addEventListener('mouseenter',function(){paused=true;});
     host.addEventListener('mouseleave',function(){paused=false;});
     var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var heroVisible=true;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){heroVisible=en[0].isIntersecting;}).observe(host);
+    }
     (function spin(){
-      if(!dragging){
+      if(!dragging&&heroVisible){
         if(!paused&&!reduceMotion)vel+=(0.12-vel)*0.012;
         else vel*=0.97;
         angle+=vel;
