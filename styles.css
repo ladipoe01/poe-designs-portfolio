@@ -752,3 +752,11 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .contact h2{font-size:clamp(56px,15vw,84px)}
   .contact-side .link-card:nth-child(even){transform:translateX(12px) rotate(.5deg)}
 }
+
+/* Headings breathe, profile heading fills its section */
+.hero h1,.intro h2,.work-heading h2,.profile h2,.interlude h2,.contact h2{letter-spacing:-.028em}
+.hero h1{line-height:1.02}
+.profile-grid{align-items:stretch}
+.profile h2{font-size:clamp(64px,8.5vw,132px);line-height:.96}
+.profile-lede{font-size:19px;margin-top:24px}
+@media(max-width:900px){.profile h2{font-size:clamp(52px,14vw,80px)}}
