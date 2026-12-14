@@ -557,3 +557,6 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 @keyframes wave-travel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:900px){.shape-zig{right:-30px;bottom:8%}}
 @media(prefers-reduced-motion:reduce){.shape-zig svg{animation:none}}
+
+/* Marquee band in brand blue */
+.marquee{background:#151c6a}
