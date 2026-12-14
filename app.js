@@ -114,6 +114,8 @@
     var r=themeBtn.getBoundingClientRect();
     var x=r.left+r.width/2,y=r.top+r.height/2;
     var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    window.__themeSwitching=true;
+    setTimeout(function(){window.__themeSwitching=false;},700);
     var vt=document.startViewTransition(apply);
     vt.ready.then(function(){
       document.documentElement.animate(
@@ -175,7 +177,7 @@
       new IntersectionObserver(function(en){heroVisible=en[0].isIntersecting;}).observe(host);
     }
     (function spin(){
-      if(!dragging&&heroVisible){
+      if(!dragging&&heroVisible&&!window.__themeSwitching){
         if(!paused&&!reduceMotion)vel+=(0.12-vel)*0.012;
         else vel*=0.97;
         angle+=vel;
