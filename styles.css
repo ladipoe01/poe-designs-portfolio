@@ -505,3 +505,44 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .hero-carousel{height:280px;margin-top:8px}
   .hero h1{font-size:clamp(52px,13vw,84px)}
 }
+
+/* White dominant in light mode, black dominant in dark mode.
+   Brand navy and triadic colours become accents only. */
+:root{--paper:#ffffff;--cream2:#eef0ff}
+:root[data-theme="dark"]{--paper:#050505;--cream2:#151c6a;--ink:#ffffff;--body:#d7daf2;--muted:#a6abd6;--line:rgba(255,255,255,.18)}
+.logo-dark{display:none}
+:root[data-theme="dark"] .logo-dark{display:block}
+:root[data-theme="dark"] .logo-light{display:none}
+/* Hero follows the mode */
+.hero{background:var(--paper);color:var(--ink)}
+.hero-bottom p{color:var(--body)}
+.hero-bottom strong{color:var(--purple)}
+:root[data-theme="dark"] .hero-bottom strong{color:#8f98ec}
+.hero h1 em{color:#2a38d5}
+:root[data-theme="dark"] .hero h1 em{color:#8f98ec}
+.site-header{color:var(--ink)}
+.main-nav a{color:var(--muted)}
+.main-nav a:hover{color:#d52a38}
+.theme-toggle{background:transparent;color:var(--ink);border-color:var(--line)}
+.theme-toggle:hover{background:var(--cream2)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.hero-badge{color:#2a38d5}
+.hero-badge text{fill:#2a38d5}
+:root[data-theme="dark"] .hero-badge,:root[data-theme="dark"] .hero-badge text{color:#8f98ec;fill:#8f98ec}
+.badge-star{color:#d52a38}
+.hero-card{border-color:var(--ink);box-shadow:0 24px 50px rgba(16,20,61,.28)}
+:root[data-theme="dark"] .hero-card{border-color:rgba(255,255,255,.85);box-shadow:0 24px 50px rgba(0,0,0,.7)}
+/* Interlude becomes brand navy band */
+.interlude{background:linear-gradient(150deg,#151c6a,#0b1045);color:#ffffff}
+.interlude h2 em{color:var(--yellow)}
+.interlude p{color:rgba(255,255,255,.78)}
+.interlude::before{background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px)}
+/* Contact follows the mode too */
+.contact{background:var(--paper);color:var(--ink)}
+.contact h2 em{color:#d52a38}
+.contact-email{color:var(--ink)}
+.socials a{color:var(--muted)}
+.socials a:hover{color:#d52a38}
+.contact-bottom{border-top-color:var(--line);color:var(--muted)}
+.to-top{border-color:var(--line);color:var(--ink)}
