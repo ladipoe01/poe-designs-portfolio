@@ -971,3 +971,9 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .hero-role{margin-bottom:12px}
   .hero-bottom{margin-top:16px}
 }
+.profile{padding-bottom:clamp(36px,5vh,56px)}
+.contact{padding-top:clamp(36px,5vh,56px)}
+@media(max-width:760px){
+  .profile{padding-bottom:28px}
+  .contact{padding-top:28px}
+}
