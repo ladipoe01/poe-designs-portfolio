@@ -855,3 +855,17 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .hero h1{font-size:clamp(52px,6.8vw,104px)}
 .hero-stats{margin-top:26px}
 @media(max-width:760px){.hero h1{font-size:clamp(46px,13.5vw,64px)}}
+
+/* Hero shifted up, bigger bolder type */
+.hero{justify-content:flex-start;padding-top:104px;min-height:0;padding-bottom:44px}
+.hero h1{font-size:clamp(58px,7.6vw,118px);font-weight:900;line-height:.97}
+.hero-role{font-size:14px}
+.hero-bottom p{font-size:17px;line-height:1.7;max-width:46ch}
+.hero-stats b{font-size:26px;font-weight:900}
+.hero-stats span{font-size:13px}
+.hero-carousel{height:clamp(300px,32vw,420px)}
+@media(max-width:760px){
+  .hero{padding-top:88px}
+  .hero h1{font-size:clamp(50px,14.5vw,70px)}
+  .hero-bottom p{font-size:15.5px}
+}
