@@ -883,3 +883,18 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .hero-carousel{contain:layout paint}
 .hero h1 .line{white-space:nowrap}
 @media(max-width:760px){.hero h1{font-size:clamp(40px,12vw,58px)}}
+
+/* remembered: second font style, triadic colour vibe */
+.hero h1 em{
+  font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:-.015em;
+  background:linear-gradient(92deg,#2a38d5,#d52a38 55%,#27951e);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:remembered-vibe 7s ease-in-out infinite alternate}
+:root[data-theme="dark"] .hero h1 em{
+  background:linear-gradient(92deg,#8f98ec,#ff5a68 55%,#5fd653);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text}
+@keyframes remembered-vibe{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
