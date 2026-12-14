@@ -442,7 +442,7 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 
 /* Full picture lightbox */
 .piece-open{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px}
-.piece-open:focus-visible{outline:3px solid var(--violet,#6c3df4);outline-offset:3px}
+.piece-open:focus-visible{outline:3px solid var(--violet,#2f56d6);outline-offset:3px}
 .piece-zoom{position:absolute;right:10px;bottom:10px;background:rgba(16,20,61,.82);color:#f5f7ff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:999px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none}
 .piece-open:hover .piece-zoom,.piece-open:focus-visible .piece-zoom{opacity:1;transform:none}
 @media(hover:none){.piece-zoom{opacity:1;transform:none}}

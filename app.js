@@ -114,7 +114,7 @@
     }
   }
   if(!reduced){
-    var palette=['#ffc61a','#ff5a3c','#e85d9e','#2dd4bf','#a78bfa','#fff6e9'];
+    var palette=['#ffc61a','#2f56d6','#7db4ff','#e85d9e','#2dd4bf','#f5f7ff'];
     var fine=window.matchMedia('(pointer:fine)').matches;
     var layer=document.createElement('div');layer.className='ink-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
 
@@ -259,7 +259,7 @@
     requestAnimationFrame(loop);
 
     /* Whole-site interactivity: every section reacts to the hand */
-    var deepPalette=['#6c3df4','#d93415','#96680a','#0b7a79','#c93372','#1f7a4d'];
+    var deepPalette=['#151c6a','#2f56d6','#d93415','#96680a','#0b7a79','#c93372'];
     function splitLetters(el){
       var label=el.textContent.replace(/\s+/g,' ').trim();
       el.setAttribute('aria-label',label);
