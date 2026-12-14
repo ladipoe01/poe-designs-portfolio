@@ -955,3 +955,10 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 .hero-role{margin-bottom:20px}
 .hero-bottom{margin-top:26px}
 @media(max-width:760px){.hero{padding-top:104px}}
+
+/* Yellow dropped on PC only, mobile keeps it */
+@media(max-width:760px){
+  :root{--yellow:#ffc61a}
+  .btn-yellow,.header-contact{background:#ffc61a;color:#10143d;box-shadow:0 14px 30px rgba(255,198,26,.35)}
+  .btn-yellow:hover,.header-contact:hover{background:#d52a38;color:#ffffff}
+}
