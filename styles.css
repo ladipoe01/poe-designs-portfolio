@@ -737,3 +737,5 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
 .wordmark{font-family:var(--display);font-weight:800;letter-spacing:-.03em}
 .marquee-set span{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+.contact-kick{color:#d52a38}
+:root[data-theme="dark"] .contact-kick{color:#ff8f99}
