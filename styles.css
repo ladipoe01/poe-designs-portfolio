@@ -921,3 +921,8 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .hero-card{width:118px}
   .hero-carousel{perspective:1400px}
 }
+
+.hero h1 .em-char{background:none;-webkit-text-fill-color:#d52a38;color:#d52a38}
+:root[data-theme="dark"] .hero h1 .em-char{background:none;-webkit-text-fill-color:#ff5a68;color:#ff5a68}
+.hero-card{width:clamp(140px,14.5vw,182px)}
+@media(max-width:760px){.hero-card{width:126px}}
