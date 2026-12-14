@@ -962,3 +962,12 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .btn-yellow,.header-contact{background:#ffc61a;color:#10143d;box-shadow:0 14px 30px rgba(255,198,26,.35)}
   .btn-yellow:hover,.header-contact:hover{background:#d52a38;color:#ffffff}
 }
+
+/* Correction: yellow dropped everywhere, hero shift down is PC only */
+@media(max-width:760px){
+  :root{--yellow:#2a38d5}
+  .btn-yellow,.header-contact{background:#2a38d5;color:#ffffff;box-shadow:0 14px 30px rgba(42,56,213,.35)}
+  .hero{padding-top:88px}
+  .hero-role{margin-bottom:12px}
+  .hero-bottom{margin-top:16px}
+}
