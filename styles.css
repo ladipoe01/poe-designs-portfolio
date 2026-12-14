@@ -947,3 +947,7 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 }
 .hero-card{overflow:visible}
 .hero-card img{border-radius:14px}
+.btn-yellow,.header-contact,
+:root[data-theme="dark"] .btn-yellow,
+:root[data-theme="dark"] .header-contact{color:#ffffff}
+.interlude h2 em{color:#a8c8ff}
