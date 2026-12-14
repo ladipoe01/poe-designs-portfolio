@@ -833,3 +833,19 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 @media(max-width:760px){.contact-side .link-cards{grid-template-columns:minmax(0,1fr)}}
 .contact-side .link-card:nth-child(n){transform:none}
 .contact-side .link-card:nth-child(n):hover{transform:translateY(-4px) rotate(-.4deg)}
+
+/* Moving silk background on the contact panel */
+.contact-main{
+  background:
+    radial-gradient(90% 70% at 85% 10%,rgba(96,178,255,.95),rgba(96,178,255,0) 55%),
+    radial-gradient(80% 90% at 10% 90%,rgba(42,56,213,.95),rgba(42,56,213,0) 60%),
+    radial-gradient(60% 60% at 60% 55%,rgba(21,28,106,.9),rgba(21,28,106,0) 70%),
+    linear-gradient(155deg,#0b1045,#151c6a 45%,#050505);
+  background-size:180% 180%,180% 180%,160% 160%,100% 100%;
+  animation:silk-move 14s ease-in-out infinite alternate}
+@keyframes silk-move{
+  0%{background-position:100% 0%,0% 100%,50% 40%,0 0}
+  50%{background-position:55% 45%,45% 55%,80% 70%,0 0}
+  100%{background-position:0% 90%,100% 10%,25% 90%,0 0}
+}
+@media(prefers-reduced-motion:reduce){.contact-main{animation:none}}
