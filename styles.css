@@ -772,3 +772,22 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .contact-side .link-cards{grid-template-columns:1fr}
   .contact-side .link-card-dark,.contact-side .link-card:last-child{grid-column:auto}
 }
+
+/* Hero fits the opening screen */
+.hero{padding-top:96px;padding-bottom:36px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(44px,5.6vw,84px)}
+.hero-role{margin-bottom:12px}
+.hero-bottom{margin-top:16px}
+.hero-bottom p{font-size:15px;line-height:1.65}
+.hero-stats{margin-top:18px;padding-top:14px}
+.hero-stats b{font-size:21px}
+.sticky-notes{margin-top:16px}
+.note{width:138px;padding:11px 12px 14px;font-size:11.5px}
+.hero-carousel{height:clamp(260px,28vw,360px)}
+@media(max-width:760px){
+  .hero{padding-top:84px;min-height:auto}
+  .hero h1{font-size:clamp(42px,12.5vw,58px)}
+  .hero-carousel{height:230px}
+  .note{width:calc(33.333% - 8px);font-size:10.5px;padding:9px 9px 12px}
+  .note-yellow{width:calc(33.333% - 8px)}
+}
