@@ -15,7 +15,7 @@
     var right='';
     if(pieces.length){
       right='<div class="pieces">'+pieces.map(function(p){
-        return '<figure class="piece"><button type="button" class="piece-open" data-full="'+esc(p.image)+'" data-title="'+esc(p.title)+'" data-note="'+esc(p.note||'')+'" aria-label="View full design: '+esc(p.title)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"><span class="piece-zoom" aria-hidden="true">View full</span></button><figcaption><b>'+esc(p.title)+'</b>'+(p.year?' &middot; '+esc(p.year):'')+(p.note?'<br>'+esc(p.note):'')+'</figcaption></figure>';
+        return '<figure class="piece"><button type="button" class="piece-open" data-full="'+esc(p.image)+'"'+(p.video?' data-video="'+esc(p.video)+'"':'')+' data-title="'+esc(p.title)+'" data-note="'+esc(p.note||'')+'" aria-label="View full design: '+esc(p.title)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"><span class="piece-zoom" aria-hidden="true">'+(p.video?'Play':'View full')+'</span></button><figcaption><b>'+esc(p.title)+'</b>'+(p.year?' &middot; '+esc(p.year):'')+(p.note?'<br>'+esc(p.note):'')+'</figcaption></figure>';
       }).join('')+'</div>';
     }else{
       right='<ul class="deliverables" aria-label="What you receive">'+n.deliverables.map(function(d,j){
@@ -45,16 +45,18 @@
   lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Full design view');
   lb.innerHTML='<button type="button" class="lb-close" aria-label="Close">&times;</button>'+
     '<button type="button" class="lb-prev" aria-label="Previous design">&#8249;</button>'+
-    '<figure class="lb-fig"><img alt=""><figcaption><b></b><span></span></figcaption></figure>'+
+    '<figure class="lb-fig"><img alt=""><video controls playsinline hidden></video><figcaption><b></b><span></span></figcaption></figure>'+
     '<button type="button" class="lb-next" aria-label="Next design">&#8250;</button>'+
     '<p class="lb-count"></p>';
   document.body.appendChild(lb);
-  var lbImg=lb.querySelector('img'),lbTitle=lb.querySelector('figcaption b'),
+  var lbImg=lb.querySelector('img'),lbVid=lb.querySelector('video'),lbTitle=lb.querySelector('figcaption b'),
       lbNote=lb.querySelector('figcaption span'),lbCount=lb.querySelector('.lb-count');
   var lbItems=[],lbIdx=0,lbReturn=null;
   function lbShow(){
     var it=lbItems[lbIdx];if(!it)return;
-    lbImg.src=it.getAttribute('data-full');
+    var vid=it.getAttribute('data-video');
+    if(vid){lbImg.hidden=true;lbVid.hidden=false;lbVid.poster=it.getAttribute('data-full');if(lbVid.getAttribute('src')!==vid){lbVid.src=vid;}lbVid.play().catch(function(){});}
+    else{lbVid.pause();lbVid.hidden=true;lbImg.hidden=false;lbImg.src=it.getAttribute('data-full');}
     lbImg.alt=it.getAttribute('data-title');
     lbTitle.textContent=it.getAttribute('data-title');
     lbNote.textContent=it.getAttribute('data-note')||'';
@@ -68,7 +70,7 @@
     lb.querySelector('.lb-close').focus();
   }
   function lbClose(){
-    lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');
+    lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');lbVid.pause();lbVid.removeAttribute('src');lbVid.load();
     if(lbReturn)lbReturn.focus();
   }
   document.addEventListener('click',function(e){

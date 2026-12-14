@@ -464,3 +464,6 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 /* Brand logo in header */
 .wordmark{display:inline-flex;align-items:center;gap:10px}
 .wordmark img{height:34px;width:auto;display:block}
+
+.lb-fig video{max-width:min(1100px,92vw);max-height:82vh;width:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000}
+.lb-fig img[hidden],.lb-fig video[hidden]{display:none}

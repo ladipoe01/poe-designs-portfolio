@@ -43,6 +43,10 @@ window.POE_CONTENT = {
     { slug:"motion", title:"Motion and Short Video", short:"Short form motion for social, cut for the feed.",
       description:"Animated posts, short promos and edited clips for Reels, TikTok and X. Motion that serves the message, never decoration for its own sake.",
       deliverables:["Animated posts","Short promos","Reels and TikTok edits","Intro stings"], pieces:[] },
+    { slug:"video-editing", title:"Video Editing", short:"Short form edits cut for the feed, type that talks.",
+      description:"Video editing for Reels, TikTok and X. Tight pacing, kinetic type and sound that lands the message in seconds.",
+      deliverables:["Short form edits","Kinetic type videos","Promo clips","Reels and TikTok edits"],
+      pieces:[{"image":"assets/work/i-am-your-future-poster.jpg","video":"assets/work/i-am-your-future.mp4","title":"I Am Your Future","year":"2026","note":"Motivational edit with kinetic type. Tap to play."}] },
     { slug:"ai-assisted", title:"AI-Assisted Design", short:"AI in the workflow, taste in charge.",
       description:"AI tools used inside a real design process for concepts, imagery and speed, finished by hand in Photoshop, Illustrator, CorelDRAW and Canva.",
       deliverables:["Concept exploration","AI imagery, finished by hand","Rapid variations","Campaign art"], pieces:[] }
