@@ -984,3 +984,4 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .profile-side{order:2}
   .profile-main{order:1}
 }
+@media(min-width:901px){.profile-content{order:1}}
