@@ -154,7 +154,7 @@
     });
     function radius(){
       var w=host.clientWidth;
-      var r=Math.max(255,Math.min(390,w*0.62));
+      var r=innerWidth<=760?Math.max(150,w*0.44):Math.max(255,Math.min(390,w*0.62));
       ring.style.setProperty('--r',r+'px');
       host.querySelectorAll('.hero-card').forEach(function(c){c.style.setProperty('--r',r+'px');});
     }

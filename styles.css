@@ -938,3 +938,10 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 :root[data-theme="dark"] .hero h1 .em-char{-webkit-text-fill-color:#8f98ec;color:#8f98ec}
 .wordmark span{color:#d52a38}
 .marquee-set i{color:#ff8f99}
+
+.hero-card{backface-visibility:hidden;background:#151c6a}
+.hero-card img{backface-visibility:hidden}
+@media(max-width:760px){
+  .hero-card{width:104px}
+  .hero-carousel{height:230px;overflow:hidden}
+}
