@@ -614,3 +614,29 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
+
+/* Dark mode readability: every text visible on black */
+:root[data-theme="dark"]{
+  --violet:#8f98ec; --coral:#ff5a68; --teal:#5fd653; --pink:#ff8f99; --green:#5fd653;
+}
+:root[data-theme="dark"] .niche:nth-child(7n+1){--accent:#7d8cff}
+:root[data-theme="dark"] .niche:nth-child(7n+2){--accent:#ff5a68}
+:root[data-theme="dark"] .niche:nth-child(7n+3){--accent:#5fd653}
+:root[data-theme="dark"] .niche:nth-child(7n+4){--accent:#aab3ff}
+:root[data-theme="dark"] .niche:nth-child(7n+5){--accent:#ff8f99}
+:root[data-theme="dark"] .niche:nth-child(7n+6){--accent:#8f98ec}
+:root[data-theme="dark"] .niche:nth-child(7n+7){--accent:#74e16a}
+:root[data-theme="dark"] .niche-btn:hover .niche-short,
+:root[data-theme="dark"] .niche-btn:focus-visible .niche-short,
+:root[data-theme="dark"] .niche.open .niche-short{color:#e8eaff}
+:root[data-theme="dark"] .niche-num{color:#050505}
+:root[data-theme="dark"] .profile-details h3,
+:root[data-theme="dark"] .skills h3{color:#8f98ec}
+:root[data-theme="dark"] .profile h2 em{color:#5fd653}
+:root[data-theme="dark"] .fact:hover{background:#151c6a}
+:root[data-theme="dark"] .deliverables li:hover,
+:root[data-theme="dark"] .deliverables li.poked{color:#ffffff}
+:root[data-theme="dark"] .piece figcaption{color:#b9bde0}
+:root[data-theme="dark"] .header-contact{color:#10143d}
+:root[data-theme="dark"] .btn-yellow{color:#10143d}
+:root[data-theme="dark"] .copy-email{color:#10143d}
