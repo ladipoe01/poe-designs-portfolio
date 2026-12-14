@@ -701,3 +701,6 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .lc-text b{font-size:20px}
   .lc-icon{width:50px;height:50px}
 }
+.link-cards{margin-left:0;margin-right:auto}
+.link-card-dark .lc-text small{color:rgba(255,255,255,.85)}
+.open-pill{margin-left:0}
