@@ -985,3 +985,26 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .profile-main{order:1}
 }
 @media(min-width:901px){.profile-content{order:1}}
+
+/* Thinking notes in lightbox */
+.lb-thinking{margin-top:10px;text-align:left}
+.lb-note{border-top:1px solid rgba(245,247,255,.25);padding:12px 0}
+.lb-fig figcaption .lb-note b{font-family:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8f98ec;margin-bottom:5px}
+.lb-note p{margin:0;font-size:15px;line-height:1.55;color:#eef0ff}
+.lb-more{display:none;margin-top:10px;background:#2a38d5;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+@media(min-width:761px){
+  .lightbox.has-thinking .lb-fig{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;max-width:min(1280px,94vw);text-align:left}
+  .lightbox.has-thinking .lb-fig img,.lightbox.has-thinking .lb-fig video{max-height:86vh;justify-self:center}
+  .lightbox.has-thinking .lb-fig figcaption{margin-top:0}
+  .lightbox.has-thinking .lb-fig figcaption>b{font-size:36px;line-height:1.05;margin-bottom:8px}
+}
+@media(max-width:760px){
+  .lightbox.has-thinking .lb-fig{max-width:94vw}
+  .lightbox.has-thinking .lb-fig img{max-height:46vh}
+  .lightbox.has-thinking .lb-fig figcaption{text-align:left;margin-top:10px}
+  .lightbox.has-thinking .lb-extra{display:none}
+  .lightbox.has-thinking.thinking-open .lb-extra{display:block}
+  .lightbox.has-thinking .lb-more{display:inline-block}
+  .lb-note{padding:9px 0}
+  .lb-note p{font-size:14px;line-height:1.45}
+}

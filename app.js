@@ -15,7 +15,7 @@
     var right='';
     if(pieces.length){
       right='<div class="pieces">'+pieces.map(function(p){
-        return '<figure class="piece"><button type="button" class="piece-open" data-full="'+esc(p.image)+'"'+(p.video?' data-video="'+esc(p.video)+'"':'')+' data-title="'+esc(p.title)+'" data-note="'+esc(p.note||'')+'" aria-label="View full design: '+esc(p.title)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"><span class="piece-zoom" aria-hidden="true">'+(p.video?'Play':'View full')+'</span></button><figcaption><b>'+esc(p.title)+'</b>'+(p.year?' &middot; '+esc(p.year):'')+(p.note?'<br>'+esc(p.note):'')+'</figcaption></figure>';
+        return '<figure class="piece"><button type="button" class="piece-open" data-full="'+esc(p.image)+'"'+(p.video?' data-video="'+esc(p.video)+'"':'')+' data-title="'+esc(p.title)+'" data-note="'+esc(p.note||'')+'"'+(p.thinking?' data-thinking="'+esc(JSON.stringify(p.thinking))+'"':'')+' aria-label="View full design: '+esc(p.title)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy"><span class="piece-zoom" aria-hidden="true">'+(p.video?'Play':'View full')+'</span></button><figcaption><b>'+esc(p.title)+'</b>'+(p.year?' &middot; '+esc(p.year):'')+(p.note?'<br>'+esc(p.note):'')+'</figcaption></figure>';
       }).join('')+'</div>';
     }else{
       right='<ul class="deliverables" aria-label="What you receive">'+n.deliverables.map(function(d,j){
@@ -45,12 +45,12 @@
   lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Full design view');
   lb.innerHTML='<button type="button" class="lb-close" aria-label="Close">&times;</button>'+
     '<button type="button" class="lb-prev" aria-label="Previous design">&#8249;</button>'+
-    '<figure class="lb-fig"><img alt=""><video controls playsinline hidden></video><figcaption><b></b><span></span></figcaption></figure>'+
+    '<figure class="lb-fig"><img alt=""><video controls playsinline hidden></video><figcaption><b></b><span></span><div class="lb-thinking" hidden></div><button type="button" class="lb-more" hidden>Show thinking</button></figcaption></figure>'+
     '<button type="button" class="lb-next" aria-label="Next design">&#8250;</button>'+
     '<p class="lb-count"></p>';
   document.body.appendChild(lb);
   var lbImg=lb.querySelector('img'),lbVid=lb.querySelector('video'),lbTitle=lb.querySelector('figcaption b'),
-      lbNote=lb.querySelector('figcaption span'),lbCount=lb.querySelector('.lb-count');
+      lbNote=lb.querySelector('figcaption span'),lbCount=lb.querySelector('.lb-count'),lbThink=lb.querySelector('.lb-thinking'),lbMore=lb.querySelector('.lb-more');
   var lbItems=[],lbIdx=0,lbReturn=null;
   function lbShow(){
     var it=lbItems[lbIdx];if(!it)return;
@@ -60,6 +60,13 @@
     lbImg.alt=it.getAttribute('data-title');
     lbTitle.textContent=it.getAttribute('data-title');
     lbNote.textContent=it.getAttribute('data-note')||'';
+    var th=null;try{th=JSON.parse(it.getAttribute('data-thinking')||'null');}catch(e){}
+    lb.classList.toggle('has-thinking',!!th);lb.classList.remove('thinking-open');
+    if(th){
+      lbThink.innerHTML='<div class="lb-note lb-extra"><b>Problem</b><p></p></div><div class="lb-note"><b>Decision</b><p></p></div><div class="lb-note lb-extra"><b>Result</b><p></p></div>';
+      var ps=lbThink.querySelectorAll('p');ps[0].textContent=th.problem||'';ps[1].textContent=th.decision||'';ps[2].textContent=th.result||'';
+      lbThink.hidden=false;lbMore.hidden=false;lbMore.textContent='Show thinking';
+    }else{lbThink.hidden=true;lbThink.innerHTML='';lbMore.hidden=true;}
     lbCount.textContent=(lbIdx+1)+' / '+lbItems.length;
   }
   function lbOpen(btn){
@@ -78,6 +85,7 @@
     if(btn){lbOpen(btn);return;}
     if(e.target===lb)lbClose();
   });
+  lbMore.addEventListener('click',function(){var open=lb.classList.toggle('thinking-open');lbMore.textContent=open?'Hide thinking':'Show thinking';});
   lb.querySelector('.lb-close').addEventListener('click',lbClose);
   lb.querySelector('.lb-prev').addEventListener('click',function(){lbIdx=(lbIdx-1+lbItems.length)%lbItems.length;lbShow();});
   lb.querySelector('.lb-next').addEventListener('click',function(){lbIdx=(lbIdx+1)%lbItems.length;lbShow();});
