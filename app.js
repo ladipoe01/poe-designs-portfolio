@@ -1,6 +1,6 @@
 (function(){
   var list=document.getElementById('niche-list');
-  var niches=(window.POE_CONTENT&&window.POE_CONTENT.niches)||[];
+  var niches=((window.POE_CONTENT&&window.POE_CONTENT.niches)||[]).filter(function(n){return n.pieces&&n.pieces.length;});
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function titleHtml(t){
     var parts=String(t).trim().split(/\s+/);
