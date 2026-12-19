@@ -1008,3 +1008,71 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .lb-note{padding:9px 0}
   .lb-note p{font-size:14px;line-height:1.45}
 }
+
+/* Anti-slop pass 2026-12-19: editorial, flat, content visible immediately.
+   Kept on purpose: remembered. serif italic (Enoch's choice), 3D ring,
+   marquee, navy silk contact panel, reactive headline letters. */
+/* No fade on scroll, no hero entrance fade */
+.js-motion [data-reveal],.js-motion .niche{opacity:1;transform:none;transition:none}
+.hero h1 .line>span,.hero-bottom{animation:none}
+.niche-body>*,.deliverables li,.piece{opacity:1;transform:none;transition:none}
+.niche.open .niche-body>*,.niche.open .deliverables li,.niche.open .piece{transition:none}
+/* No grain, no dot pattern, no blurry glows */
+.grain,.scroll-progress,.hero-shapes,.section-shapes,.hero-badge{display:none!important}
+.interlude{background:#151c6a}
+.interlude::before{display:none}
+.btn-yellow,.header-contact{box-shadow:none}
+.hero-card{box-shadow:0 10px 24px rgba(16,20,61,.18)}
+/* Square poster buttons, no pills */
+.btn,.header-contact,.to-top,.piece-zoom,.lb-more{border-radius:4px}
+.header-contact:hover,.btn-yellow:hover{transform:translateY(-2px)}
+/* Italic serif only in remembered. Other headings: Inter Tight upright, colour contrast */
+.intro h2 em,.work-heading h2 em,.profile h2 em,.interlude h2 em,.contact h2 em,.niche-title em{
+  font-family:var(--display);font-style:normal;font-weight:900;letter-spacing:-.028em}
+.intro h2 em{color:#2a38d5}
+:root[data-theme="dark"] .intro h2 em{color:#8f98ec}
+.work-heading h2 em{color:#d52a38}
+:root[data-theme="dark"] .work-heading h2 em{color:#ff5a68}
+.profile h2 em{color:#27951e}
+:root[data-theme="dark"] .profile h2 em{color:#5fd653}
+.interlude h2 em{color:#a8c8ff}
+.contact h2 em{color:#ff8f99}
+.intro h2 em::after,.work-heading h2 em::after{display:none}
+.profile-tag{font-family:var(--sans);font-style:normal;font-weight:600}
+.marquee-set span,.marquee-set span:nth-child(4n+1){font-family:var(--display);font-style:normal;font-weight:800}
+.marquee-set i{width:22px;height:3px;border-radius:0;background:#ff8f99}
+.piece figcaption b,.social-circles a,.lc-text b{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+/* Numbered niche circles gone: title leads, rule separates */
+.niche-btn{grid-template-columns:1fr auto;border-radius:0}
+.niche-num{display:none}
+.niche-title{font-weight:900}
+.deliverables li{border-radius:0}
+.deliverables li span:first-child{width:18px;height:3px;border-radius:0;background:var(--accent)}
+.deliverables li:hover span:first-child,.deliverables li.poked span:first-child{transform:none}
+/* Tools as plain editorial line, no chips */
+.tools-line{font-family:var(--display);font-weight:800;letter-spacing:-.01em;
+  font-size:clamp(20px,2.4vw,30px);line-height:1.35;color:var(--ink);margin:0}
+.fact{border-radius:0;padding:0;margin:0}
+.fact:hover{background:none}
+/* Contact links: editorial rows with rules, no card pile-up */
+.contact-main{border-radius:0;box-shadow:none}
+.contact-side .link-cards{display:block;border-top:2px solid var(--ink)}
+.contact-side .link-card{display:flex;align-items:baseline;gap:16px;background:none;border:0;
+  border-bottom:1px solid var(--line);border-radius:0;padding:18px 2px;width:100%}
+.contact-side .link-card:hover{transform:none;box-shadow:none;border-color:var(--line);background:var(--cream2)}
+.contact-side .link-card-dark{background:#151c6a;color:#ffffff;padding:22px 18px;border-bottom:0}
+.contact-side .link-card-dark:hover{background:#0b1045}
+.lc-icon{width:auto;height:auto;background:none;border-radius:0;font-family:var(--display);
+  font-weight:900;font-size:15px;color:#d52a38;min-width:34px}
+.link-card-dark .lc-icon{background:none;color:#ff8f99}
+:root[data-theme="dark"] .lc-icon{color:#ff5a68}
+.lc-text b{font-size:22px}
+.contact-side .lc-text b{font-size:22px}
+.piece img,.piece-open{border-radius:4px}
+.social-circles a{border-radius:4px}
+@media(max-width:760px){
+  .niche-btn{grid-template-columns:1fr auto}
+  .contact-side .link-card{padding:16px 2px}
+  .contact-side .link-card-dark{padding:20px 16px}
+  .lc-text b,.contact-side .lc-text b{font-size:19px}
+}
