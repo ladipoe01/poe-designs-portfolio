@@ -135,16 +135,14 @@
   (function(){
     var host=document.getElementById('hero-carousel');if(!host)return;
     var picks=[
-      ['assets/work/vanta-hero.jpg','VANTA brand identity'],
+      ['assets/work/vanta-bag.jpg','VANTA packaging'],
       ['assets/work/pray-and-praise.jpg','Pray and Praise poster'],
       ['assets/work/cruise-control.jpg','Cruise Control poster'],
       ['assets/work/tropical-paradise-picnic.jpg','Tropical Paradise picnic poster'],
       ['assets/work/poe-portrait-poster.jpg','Poe portrait poster'],
       ['assets/work/from-campus-to-cashflow.jpg','From Campus to Cashflow poster'],
-      ['assets/work/in-his-vineyard.jpg','In His Vineyard church flyer'],
       ['assets/work/paddy-yo-for-su-26.jpg','Paddy-Yo campaign poster'],
-      ['assets/work/coffee-break-flyer.jpg','Coffee break flyer'],
-      ['assets/work/super-poe.jpg','Super Poe poster']
+      ['assets/work/coffee-break-flyer.jpg','Coffee break flyer']
     ];
     var ring=document.createElement('div');ring.className='hero-ring';host.appendChild(ring);
     picks.forEach(function(p,i){
@@ -155,12 +153,20 @@
     });
     function radius(){
       var w=host.clientWidth;
-      var r=innerWidth<=760?Math.max(150,w*0.44):Math.max(255,Math.min(390,w*0.62));
+      /* 8 cards: chord between neighbours is 0.765 x radius.
+         Size card from host, then radius from card plus a real gap,
+         so planes never intersect at any angle. */
+      var cardW=innerWidth<=760?Math.min(118,w*0.315):Math.min(168,Math.max(112,w*0.305));
+      var gap=innerWidth<=760?18:26;
+      var r=Math.round((cardW+gap)/0.765);
+      host.style.setProperty('--cardw',Math.round(cardW)+'px');
       ring.style.setProperty('--r',r+'px');
       host.querySelectorAll('.hero-card').forEach(function(c){c.style.setProperty('--r',r+'px');});
     }
     radius();window.addEventListener('resize',radius);
-    var angle=0,vel=0.12,dragging=false,lastX=0,paused=false;
+    if('ResizeObserver' in window)new ResizeObserver(radius).observe(host);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(radius);
+    var angle=0,vel=0.09,dragging=false,lastX=0,paused=false;
     host.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;vel=0;host.setPointerCapture(e.pointerId);});
     host.addEventListener('pointermove',function(e){
       if(!dragging)return;
@@ -179,11 +185,11 @@
     }
     (function spin(){
       if(!dragging&&heroVisible&&!window.__themeSwitching){
-        if(!paused&&!reduceMotion)vel+=(0.12-vel)*0.012;
+        if(!paused&&!reduceMotion)vel+=(0.09-vel)*0.012;
         else vel*=0.97;
         angle+=vel;
       }
-      ring.style.transform=(innerWidth<=760?'rotateY('+angle+'deg)':'rotateX(-8deg) rotateZ(-4deg) rotateY('+angle+'deg)');
+      ring.style.transform=(innerWidth<=760?'rotateY('+angle+'deg)':'rotateX(-4deg) rotateY('+angle+'deg)');
       requestAnimationFrame(spin);
     })();
   })();
