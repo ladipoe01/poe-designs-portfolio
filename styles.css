@@ -1076,3 +1076,21 @@ button.chip{border:0;font-family:var(--sans);cursor:pointer}
   .contact-side .link-card-dark{padding:20px 16px}
   .lc-text b,.contact-side .lc-text b{font-size:19px}
 }
+
+/* Ring fix 2026-12-19: 8 cards, computed radius, no collision.
+   Card width and radius set together in app.js so neighbour gap holds. */
+.hero-carousel{perspective:1600px;overflow:visible}
+.hero-ring{transform-style:preserve-3d}
+.hero-card{width:var(--cardw,150px);aspect-ratio:4/5;overflow:hidden;border-radius:12px;
+  border:2px solid var(--ink);background:#151c6a;
+  box-shadow:0 8px 18px rgba(16,20,61,.14);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.hero-card img{width:100%;height:100%;object-fit:cover;object-position:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+:root[data-theme="dark"] .hero-card{border-color:rgba(255,255,255,.85);
+  box-shadow:0 8px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){
+  .hero-carousel{perspective:1300px;overflow:visible}
+  .hero-card{border-width:2px;border-radius:10px}
+}
+@media(min-width:761px){.hero-carousel{height:min(360px,32vw)}}
